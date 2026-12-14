@@ -1,0 +1,2971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Scam - Do You Get Your Money Back?</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (Cute Headings), Plus Jakarta Sans (Clean UI), JetBrains Mono (Stats/Badges) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-yellow: #FEF9C3;
+      --red-main: #DC2626;
+      --red-dark: #7F1D1D;
+      --gold-main: #FACC15;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FEF9C3;
+      background-image:
+        radial-gradient(#FDE047 2.2px, transparent 2.2px),
+        radial-gradient(#FCA5A5 1.8px, transparent 1.8px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #450A0A;
+      overflow-x: hidden;
+    }
+
+    .font-cute { font-family: 'Fredoka', cursive, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Chunky Cute Sticker Cards */
+    .sticker-card {
+      background: #FFFFFF;
+      border: 3px solid #7F1D1D;
+      box-shadow: 0 6px 0 #7F1D1D;
+    }
+
+    .sticker-card-yellow {
+      background: #FEF08A;
+      border: 3px solid #7F1D1D;
+      box-shadow: 0 6px 0 #7F1D1D;
+    }
+
+    .border-3 { border-width: 3px; }
+
+    /* Tactile Cartoon Buttons */
+    .btn-red {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+      color: #FEF08A;
+      border: 3px solid #7F1D1D;
+      box-shadow: 0 5px 0 #7F1D1D;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-red:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 6px 0 #7F1D1D; }
+    .btn-red:active { transform: translateY(3px); box-shadow: 0 2px 0 #7F1D1D; }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 100%);
+      color: #7F1D1D;
+      border: 3px solid #7F1D1D;
+      box-shadow: 0 5px 0 #7F1D1D;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .btn-yellow:hover { filter: brightness(1.04); transform: translateY(-1px); box-shadow: 0 6px 0 #7F1D1D; }
+    .btn-yellow:active { transform: translateY(3px); box-shadow: 0 2px 0 #7F1D1D; }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+
+    @keyframes ringgitFly {
+      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.5) rotate(-14deg); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.08) rotate(6deg); }
+      100% { opacity: 0; transform: translate(-50%, -165px) scale(0.92) rotate(18deg); }
+    }
+    .ringgit-pop {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      animation: ringgitFly 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes bannerPop {
+      0% { opacity: 0; transform: translate(-50%, -40%) scale(0.7); }
+      18% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      82% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -62%) scale(0.92); }
+    }
+    .feedback-banner-pop {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      z-index: 85;
+      pointer-events: none;
+      animation: bannerPop 1.5s ease-out forwards;
+    }
+
+    /* Music Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 0.65s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation: none;
+      transform: scaleY(0.35);
+    }
+
+    /* Damage Flash */
+    @keyframes flashRed {
+      0% { background-color: rgba(220, 38, 38, 0.32); }
+      100% { background-color: transparent; }
+    }
+    .damage-flash { animation: flashRed 0.55s ease-out; }
+
+    /* Active Top Nav Button */
+    .nav-btn-active {
+      background-color: #FEF08A !important;
+      color: #7F1D1D !important;
+      box-shadow: 0 2px 0 #7F1D1D;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-300 selection:text-red-950">
+
+  <!-- Ambient Floating Cute Background Stickers (Non-interactive) -->
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20">
+    <div class="absolute top-24 left-6 text-4xl animate-float-slow">🪙</div>
+    <div class="absolute top-44 right-8 text-4xl animate-float-slow" style="animation-delay:1.2s;">🛡️</div>
+    <div class="absolute bottom-32 left-10 text-4xl animate-float-slow" style="animation-delay:2.1s;">💵</div>
+    <div class="absolute bottom-44 right-14 text-3xl animate-float-slow" style="animation-delay:0.7s;">🔍</div>
+    <div class="absolute top-1/2 left-4 text-3xl animate-float-slow" style="animation-delay:1.8s;">✨</div>
+  </div>
+
+  <!-- Damage Flash Overlay -->
+  <div id="flash-overlay" class="fixed inset-0 pointer-events-none z-50"></div>
+
+  <!-- Dynamic Ringgit & Confetti Pop-Up Layer -->
+  <div id="fx-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- =====================================================================
+       TOP NAVIGATION HEADER (BRIGHT RED & SUNNY YELLOW)
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-red-600 border-b-4 border-red-900 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Home Trigger -->
+      <button onclick="navigateTo('welcome')" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-yellow-300 border-2 border-red-950 flex items-center justify-center shadow-[0_3px_0_#7F1D1D] group-hover:scale-105 transition-transform text-xl">
+          🕵️
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-cute font-bold text-yellow-200 text-sm tracking-tight">Money Scam</div>
+          <div class="text-[10px] font-mono font-bold text-white/90">Do You Get Your Money Back?</div>
+        </div>
+      </button>
+
+      <!-- Desktop Top Navigation Buttons -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-1.5">
+        <button data-nav="welcome" onclick="navigateTo('welcome')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-white hover:bg-red-500 transition">🏠 Home</button>
+        <button data-nav="comic" onclick="navigateTo('comic')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-white hover:bg-red-500 transition">💬 Comic</button>
+        <button data-nav="dataset" onclick="navigateTo('dataset')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-white hover:bg-red-500 transition">📊 Dataset</button>
+        <button data-nav="lab" onclick="navigateTo('lab')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-yellow-200 bg-red-700/70 hover:bg-red-500 transition">⚡ 0.01s Lab</button>
+        <button data-nav="research" onclick="navigateTo('research')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-white hover:bg-red-500 transition">🔎 Research</button>
+        <button data-nav="perspectives" onclick="navigateTo('perspectives')" class="nav-btn px-2.5 py-1.5 rounded-xl text-xs font-cute font-bold text-white hover:bg-red-500 transition">⚖️ 3 Views</button>
+      </nav>
+
+      <!-- Live Wallet Pill + Score Pill + Music & Sound Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div id="header-wallet-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono shadow-[0_2px_0_#7F1D1D]">
+          <span class="text-red-900 font-bold">💰</span>
+          <span id="header-wallet-val" class="text-red-900 font-extrabold">RM10,000</span>
+        </div>
+
+        <div id="header-score-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border-2 border-red-950 text-xs font-mono shadow-[0_2px_0_#7F1D1D]">
+          <span class="text-red-700 font-bold">PTS</span>
+          <span id="header-score-val" class="text-red-950 font-extrabold">0/100</span>
+        </div>
+
+        <!-- Background Song Player Pill -->
+        <div class="flex items-center bg-yellow-300 border-2 border-red-950 rounded-xl shadow-[0_2px_0_#7F1D1D] overflow-hidden">
+          <button id="music-toggle-btn" onclick="toggleMusic()" title="Play / Pause Background Song"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-yellow-200 text-red-950 text-xs font-cute font-bold transition" aria-label="Toggle Background Music">
+            <div id="music-eq" class="eq-paused flex items-end gap-[2px] h-3.5 w-3.5">
+              <span class="eq-bar w-[3px] h-full bg-red-600 rounded-full" style="animation-delay:0s;"></span>
+              <span class="eq-bar w-[3px] h-full bg-red-700 rounded-full" style="animation-delay:0.2s;"></span>
+              <span class="eq-bar w-[3px] h-full bg-red-600 rounded-full" style="animation-delay:0.4s;"></span>
+            </div>
+            <span id="music-track-label" class="hidden xl:inline max-w-[95px] truncate">Music Off</span>
+          </button>
+          <button onclick="nextMusicTrack()" title="Switch Song"
+            class="px-2 py-1.5 border-l-2 border-red-950/30 hover:bg-yellow-200 text-red-950 text-xs font-bold transition" aria-label="Next Song">
+            ⏭
+          </button>
+        </div>
+
+        <!-- SFX Toggle -->
+        <button id="sound-toggle-btn" onclick="toggleSound()" title="Toggle Sound Effects" class="p-2 rounded-xl bg-yellow-300 hover:bg-yellow-200 border-2 border-red-950 text-red-950 shadow-[0_2px_0_#7F1D1D] transition" aria-label="Toggle Sound">
+          <svg id="sound-icon-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="sound-icon-off" class="w-4 h-4 hidden text-red-900/50" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-yellow-300 border-2 border-red-950 text-red-950 shadow-[0_2px_0_#7F1D1D]" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t-2 border-red-900 bg-yellow-100 px-4 py-3 space-y-1.5">
+      <button onclick="navigateTo('welcome'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">🏠 Home</button>
+      <button onclick="navigateTo('howto'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">📖 How to Play</button>
+      <button onclick="navigateTo('comic'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">💬 Scam Comic</button>
+      <button onclick="navigateTo('dataset'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">📊 Scam Dataset</button>
+      <button onclick="navigateTo('lab'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-700 bg-yellow-200/80 hover:bg-yellow-300">⚡ 0.01s Millisecond Freeze Lab</button>
+      <button onclick="navigateTo('research'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">🔎 Research Findings</button>
+      <button onclick="navigateTo('perspectives'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">⚖️ Three Perspectives</button>
+      <button onclick="navigateTo('takeaways'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-bold text-red-950 hover:bg-yellow-200">💡 What Have We Learned?</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN DYNAMIC VIEWPORT
+       ===================================================================== -->
+  <main id="app-root" class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-9"></main>
+
+  <!-- =====================================================================
+       CUTE FLOATING "DETECTIVE RM" MASCOT POP-UP & CLICKABLE HELPER
+       ===================================================================== -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 max-w-[280px] sm:max-w-xs">
+    <div id="mascot-bubble" class="hidden animate-pop-in bg-white border-3 border-red-950 rounded-2xl p-3 shadow-[0_4px_0_#7F1D1D] text-xs font-semibold text-red-950 leading-snug">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="font-mono text-[10px] font-extrabold uppercase text-red-600">🕵️ Detective RM</span>
+        <button onclick="hideMascotBubble()" class="text-red-900/50 hover:text-red-700 font-bold text-xs">✕</button>
+      </div>
+      <p id="mascot-text">Hi! Tap me anytime for a Ringgit safety tip!</p>
+    </div>
+
+    <button onclick="triggerDetectiveTip()" title="Ask Detective RM for a Tip!"
+      class="w-14 h-14 rounded-full bg-yellow-300 hover:bg-yellow-200 border-3 border-red-950 shadow-[0_4px_0_#7F1D1D] flex items-center justify-center text-2xl transition-transform hover:scale-110 active:scale-95">
+      🕵️
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="relative z-10 border-t-4 border-red-900 bg-yellow-200/90 mt-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold text-red-950">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🛡️</span>
+        <span><strong>Money Scam — Do You Get Your Money Back?</strong> • Malaysian Online Scam Research Project</span>
+      </div>
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <span class="px-2.5 py-1 rounded-full bg-red-600 text-yellow-200 font-bold">Emergency: NSRC 997</span>
+        <button onclick="navigateTo('takeaways')" class="underline hover:text-red-600">Key Takeaways</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------------
+       1. WEB AUDIO SOUND EFFECTS & 3-TRACK BACKGROUND MUSIC SYNTHESIZER
+       ----------------------------------------------------------------------- */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'sine', vol = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click()   { playTone(560, 0.07, 'triangle', 0.06); },
+      coin()    { playTone(880, 0.11, 'sine', 0.09, 0); playTone(1318, 0.18, 'sine', 0.09, 0.08); },
+      wrong()   { playTone(260, 0.16, 'sawtooth', 0.07, 0); playTone(195, 0.24, 'sawtooth', 0.07, 0.14); },
+      scan()    { playTone(660, 0.08, 'sine', 0.06, 0); playTone(990, 0.08, 'sine', 0.06, 0.09); playTone(1174, 0.14, 'sine', 0.07, 0.18); },
+      fanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.09, i * 0.11));
+      }
+    };
+
+    // Built-in 3-Track Cute Chiptune / Detective Background Music
+    const MUSIC_TRACKS = [
+      {
+        name: "Detective Groove",
+        tempo: 250,
+        notes: [261.6, 311.1, 392.0, 311.1, 349.2, 392.0, 466.2, 392.0, 261.6, 311.1, 392.0, 523.3, 466.2, 392.0, 349.2, 311.1],
+        bass:  [130.8, 0, 196.0, 0, 174.6, 0, 196.0, 0, 130.8, 0, 196.0, 0, 174.6, 0, 155.6, 0]
+      },
+      {
+        name: "Sunny Ringgit",
+        tempo: 220,
+        notes: [523.3, 587.3, 659.3, 784.0, 659.3, 587.3, 523.3, 392.0, 440.0, 523.3, 587.3, 659.3, 587.3, 523.3, 493.9, 392.0],
+        bass:  [261.6, 0, 196.0, 0, 220.0, 0, 196.0, 0, 174.6, 0, 261.6, 0, 196.0, 0, 196.0, 0]
+      },
+      {
+        name: "Case File Pulse",
+        tempo: 270,
+        notes: [293.7, 349.2, 440.0, 349.2, 329.6, 392.0, 493.9, 392.0, 293.7, 349.2, 440.0, 587.3, 523.3, 440.0, 392.0, 329.6],
+        bass:  [146.8, 0, 220.0, 0, 164.8, 0, 196.0, 0, 146.8, 0, 220.0, 0, 174.6, 0, 164.8, 0]
+      }
+    ];
+
+    let musicPlaying = false;
+    let musicTrackIdx = 0;
+    let musicStep = 0;
+    let musicTimer = null;
+
+    function startMusicLoop() {
+      stopMusicLoop();
+      const track = MUSIC_TRACKS[musicTrackIdx];
+      musicTimer = setInterval(() => {
+        if (!musicPlaying) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const n = track.notes[musicStep % track.notes.length];
+        const b = track.bass[musicStep % track.bass.length];
+        if (n) playMusicNote(n, 0.16, 'triangle', 0.032);
+        if (b) playMusicNote(b, 0.22, 'sine', 0.038);
+        musicStep++;
+      }, track.tempo);
+      updateMusicUI();
+    }
+
+    function playMusicNote(freq, dur, type, vol) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function stopMusicLoop() {
+      if (musicTimer) clearInterval(musicTimer);
+      musicTimer = null;
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        getAudioCtx();
+        startMusicLoop();
+        showMascotPop(`Now playing: 🎵 ${MUSIC_TRACKS[musicTrackIdx].name}!`, 'happy');
+      } else {
+        stopMusicLoop();
+      }
+    }
+
+    function nextMusicTrack() {
+      musicTrackIdx = (musicTrackIdx + 1) % MUSIC_TRACKS.length;
+      musicStep = 0;
+      if (!musicPlaying) musicPlaying = true;
+      getAudioCtx();
+      startMusicLoop();
+      showMascotPop(`Switched song to 🎵 ${MUSIC_TRACKS[musicTrackIdx].name}!`, 'happy');
+    }
+
+    function updateMusicUI() {
+      const eq = document.getElementById('music-eq');
+      const lbl = document.getElementById('music-track-label');
+      if (eq) eq.classList.toggle('eq-paused', !musicPlaying);
+      if (lbl) lbl.textContent = musicPlaying ? MUSIC_TRACKS[musicTrackIdx].name : 'Music Off';
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* -----------------------------------------------------------------------
+       2. CUTE RINGGIT POP-UPS & DETECTIVE RM MASCOT FX
+       ----------------------------------------------------------------------- */
+    const SAFETY_TIPS = [
+      "Always check unfamiliar bank accounts or phone numbers on PDRM's Semak Mule portal before paying!",
+      "Instant QR & DuitNow transfers leave in milliseconds—once sent, banks cannot reverse them like cheques.",
+      "Never install .APK files sent over WhatsApp or Telegram—Trojan viruses sit quietly in your phone!",
+      "Fewer than 10% of RM72 million in reported Selangor scam losses were recovered. Prevention is your best shield!",
+      "Never share your OTP, TAC, PIN, or banking password—no genuine bank officer will ever ask for them!",
+      "If scammed, hit your banking app's Kill Switch, call NSRC 997 immediately, and lodge a PDRM report!"
+    ];
+
+    let mascotHideTimer = null;
+
+    function showMascotPop(message, mood = 'happy') {
+      const bubble = document.getElementById('mascot-bubble');
+      const text = document.getElementById('mascot-text');
+      if (!bubble || !text) return;
+      text.textContent = message;
+      bubble.classList.remove('hidden');
+      if (mascotHideTimer) clearTimeout(mascotHideTimer);
+      mascotHideTimer = setTimeout(() => {
+        bubble.classList.add('hidden');
+      }, 6500);
+    }
+
+    function hideMascotBubble() {
+      const bubble = document.getElementById('mascot-bubble');
+      if (bubble) bubble.classList.add('hidden');
+    }
+
+    function triggerDetectiveTip() {
+      SoundFX.coin();
+      const tip = SAFETY_TIPS[Math.floor(Math.random() * SAFETY_TIPS.length)];
+      spawnMiniRinggitPop(4, 'cheer');
+      showMascotPop(tip, 'happy');
+    }
+
+    function makeRinggitNoteSVG(amountLabel, isLoss = false) {
+      const bg = isLoss ? '#FCA5A5' : '#FDE047';
+      const accent = isLoss ? '#DC2626' : '#EAB308';
+      const face = isLoss ? '😢' : '😊';
+      return `
+        <svg width="112" height="58" viewBox="0 0 112 58" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="108" height="54" rx="11" fill="${bg}" stroke="#7F1D1D" stroke-width="3"/>
+          <rect x="8" y="8" width="96" height="42" rx="7" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="28" cy="29" r="13" fill="#FFFBEB" stroke="#7F1D1D" stroke-width="2"/>
+          <text x="28" y="34" text-anchor="middle" font-size="14">${face}</text>
+          <text x="72" y="26" text-anchor="middle" fill="#7F1D1D" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">${amountLabel}</text>
+          <text x="72" y="40" text-anchor="middle" fill="#991B1B" font-family="JetBrains Mono, monospace" font-weight="800" font-size="7.5">RINGGIT MALAYSIA</text>
+        </svg>
+      `;
+    }
+
+    function spawnMiniRinggitPop(count = 4, mode = 'cheer', bannerText = '') {
+      const layer = document.getElementById('fx-layer');
+      if (!layer) return;
+      const isLoss = mode === 'loss';
+      const notes = isLoss ? ['-RM50', '-RM100', '-RM20', '💸'] : ['RM100', 'RM50', 'RM20', 'RM10'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'ringgit-pop';
+        el.style.left = `${18 + Math.random() * 64}%`;
+        el.style.top = `${42 + Math.random() * 32}%`;
+        el.style.animationDelay = `${i * 0.08}s`;
+        const lbl = notes[i % notes.length];
+        el.innerHTML = lbl === '💸'
+          ? `<div class="text-4xl drop-shadow">💸</div>`
+          : makeRinggitNoteSVG(lbl, isLoss);
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+
+      if (bannerText) {
+        const b = document.createElement('div');
+        b.className = `feedback-banner-pop px-5 py-2.5 rounded-2xl border-3 border-red-950 font-cute font-bold text-base sm:text-lg shadow-[0_5px_0_#7F1D1D] whitespace-nowrap ${
+          isLoss ? 'bg-red-600 text-yellow-200' : 'bg-yellow-300 text-red-950'
+        }`;
+        b.textContent = bannerText;
+        layer.appendChild(b);
+        setTimeout(() => b.remove(), 1550);
+      }
+    }
+
+    function triggerDamageFlash() {
+      const ov = document.getElementById('flash-overlay');
+      if (!ov) return;
+      ov.classList.remove('damage-flash');
+      void ov.offsetWidth;
+      ov.classList.add('damage-flash');
+    }
+
+    /* -----------------------------------------------------------------------
+       3. VERIFIED RESEARCH DATA & 10 SCAM SCENARIOS
+       ----------------------------------------------------------------------- */
+    const SCENARIOS = [
+      {
+        id: 1,
+        title: "Fake Bank Account Suspension",
+        category: "Phishing / Trojan APK",
+        channel: "SMS Alert",
+        riskRM: 2000,
+        situation: "You receive an urgent SMS claiming your Maybank/MAE account has been temporarily suspended due to suspicious activity. It urges you to click a link or download a verification file immediately.",
+        evidenceType: "sms",
+        evidence: {
+          sender: "+60 11-8492 3019 (Unknown)",
+          time: "Just now",
+          message: "RM0 [URGENT] Your bank account is SUSPENDED due to unusual transfer. Verify within 15 minutes to avoid permanent lock: http://my-bank-verify-secure.xyz/update.apk"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / SUSPICIOUS",
+        inspectorClue: "🔍 Field Inspector Scan: The link uses an unofficial '.xyz' domain ending in '.apk'—a classic Trojan virus trap! Official Malaysian banks never send clickable verification links or APK files via SMS.",
+        explanation: "Banks do not ask customers to unlock accounts through third-party SMS links or APK downloads. Our interviewed Bank Fraud Representative warned that opening a Trojan file lets malware sit quietly inside your phone.",
+        warningSigns: [
+          "Urgent countdown language ('within 15 minutes')",
+          "Suspicious unverified URL & .apk file download",
+          "Request to enter sensitive banking credentials",
+          "Sent from an unknown personal mobile number"
+        ],
+        recommendedAction: "Do NOT click the link or install any file. Delete the SMS and check your account only through your official banking app or verified hotline.",
+        caseLink: "Bank Fraud Representative insight: 'Trojan virus is like when you click open, you won't see anything... It will sit quietly in your phone.'"
+      },
+      {
+        id: 2,
+        title: "Police Officer Impersonation",
+        category: "Macau / Authority Impersonation",
+        channel: "Phone Call",
+        riskRM: 2500,
+        situation: "A caller claiming to be a PDRM officer says your MyKad has been linked to a money laundering case. They threaten immediate arrest unless you transfer your savings into a 'safe audit account'.",
+        evidenceType: "call",
+        evidence: {
+          caller: "Inspector Razak (Claimed PDRM)",
+          number: "+60 3-XXXX 9912 (Spoofed)",
+          transcript: "“Your IC is involved in a criminal investigation! Do NOT tell anyone. Transfer RM2,500 right now to our safe verification account so Bukit Aman can clear your name!”"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM",
+        inspectorClue: "🔍 Field Inspector Scan: Real PDRM officers NEVER ask citizens to transfer money into a 'safe account' over the phone, and they never demand secrecy.",
+        explanation: "Authority impersonation scammers use fear, secrecy, and urgency to stop you from thinking clearly. Once you make an instant transfer, funds move out in milliseconds.",
+        warningSigns: [
+          "Threatening arrest & intimidation tactics",
+          "Extreme pressure to act immediately and stay silent",
+          "Request to transfer money to a 'safe' account",
+          "Unverified caller impersonating law enforcement"
+        ],
+        recommendedAction: "Hang up immediately. Independently verify any claim by contacting your nearest police station or official PDRM hotline.",
+        caseLink: "PDRM Commercial Crime insight: Scammers rely on instant transfers into mule accounts—always verify independently."
+      },
+      {
+        id: 3,
+        title: "Online Shopping & Telegram Trap",
+        category: "E-Commerce / Marketplace Scam",
+        channel: "FB Marketplace → Telegram",
+        riskRM: 1700,
+        situation: "You spot a secondhand Apple Watch for RM300 on Facebook Marketplace. The seller moves you to a Telegram channel filled with glowing reviews and insists on direct instant transfer outside the platform.",
+        evidenceType: "social",
+        evidence: {
+          platform: "FB Marketplace → Telegram",
+          seller: "@FastDeals_MY_Gadgets",
+          post: "🔥 SECOND-HAND APPLE WATCH RM300 ONLY! Check our 500+ Telegram reviews ⭐⭐⭐⭐⭐. Must pay via direct DuitNow QR now—no Shopee/platform checkout!"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / HIGH RISK",
+        inspectorClue: "🔍 Field Inspector Scan: Price is far below market value, seller refuses buyer-protected checkout, and Telegram screenshots/reviews are easily faked by scammers.",
+        explanation: "Moving buyers off official marketplaces removes buyer protection. In our real research case, Mohammad Noor Rabbani started from an RM300 Apple Watch ad, trusted fake Telegram reviews, and lost RM1,700 across repeat payments.",
+        warningSigns: [
+          "Unusually attractive ('too good to be true') pricing",
+          "Pressure to move off-platform and pay directly",
+          "Fake Telegram review channels with zero buyer protection",
+          "Unverified seller demanding repeat deposits"
+        ],
+        recommendedAction: "Use trusted e-commerce platforms with built-in escrow protection, and run unknown seller bank accounts through PDRM's Semak Mule portal first.",
+        caseLink: "Real Victim Case: Mohammad Noor Rabbani (29) lost RM1,700 from a RM300 Apple Watch ad + fake Telegram reviews and waited roughly a year to recover his money."
+      },
+      {
+        id: 4,
+        title: "Guaranteed High-Return Investment",
+        category: "Investment Fraud",
+        channel: "WhatsApp / Social DM",
+        riskRM: 2000,
+        situation: "A stranger adds you to a 'VIP Investment Group' promising guaranteed 30% weekly returns with 'zero risk' if you transfer capital today before slots close.",
+        evidenceType: "chat",
+        evidence: {
+          app: "VIP Wealth Group",
+          sender: "Coach Amir (Admin)",
+          message: "💰 GUARANTEED 30% profit in 7 days! 100% ZERO RISK, Shariah-claimed! Only 2 slots left—transfer RM2,000 to our agent's personal bank account now!"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / HIGH RISK",
+        inspectorClue: "🔍 Field Inspector Scan: Legitimate investments NEVER guarantee high returns with zero risk, and licensed brokers do not collect funds via personal bank accounts.",
+        explanation: "Every real investment carries risk. Scammers use fake profit screenshots and group members (accomplices) to create FOMO and collect money into mule accounts.",
+        warningSigns: [
+          "Guaranteed high returns in a short time",
+          "Promises of 'zero risk'",
+          "Requests to transfer to personal / mule bank accounts",
+          "Artificial urgency ('only 2 slots left')"
+        ],
+        recommendedAction: "Verify any investment scheme on Bank Negara Malaysia's Financial Consumer Alert list or the Securities Commission Malaysia Investor Alert list before investing.",
+        caseLink: "Bank Fraud Representative insight: 'Something that's too good to be true, that's a key red flag.'"
+      },
+      {
+        id: 5,
+        title: "Friend Requests Emergency Money",
+        category: "Account Takeover / Impersonation Check",
+        channel: "WhatsApp Message",
+        riskRM: 800,
+        situation: "Your close friend messages you from an unfamiliar number saying they dropped their phone, lost access to their banking app, and urgently need RM800 transferred to their colleague's account.",
+        evidenceType: "chat",
+        evidence: {
+          app: "WhatsApp (New Number)",
+          sender: "+60 17-334 8921 (Claims to be Aiman)",
+          message: "Hey bro, it's Aiman! My phone broke so I'm using a spare SIM. I'm stuck at the workshop—can you transfer RM800 to my friend's account (Ali Bin X) right now? I'll pay you back tonight!"
+        },
+        correct: "NOT_ENOUGH_INFO",
+        correctLabel: "NOT ENOUGH INFORMATION",
+        inspectorClue: "🔍 Field Inspector Scan: It *could* be a real emergency OR a scammer impersonating your friend. You cannot know for sure until you verify through another trusted channel!",
+        explanation: "Never assume a text from a new number (or even a hacked account) is genuine—but don't automatically ignore a friend in trouble either. Independent voice or video verification is the key step.",
+        warningSigns: [
+          "Unusual communication from an unknown number",
+          "Urgent request for money transfer",
+          "Bank account belongs to an unfamiliar third party"
+        ],
+        recommendedAction: "Call your friend's usual number, video-call them, or check with a mutual friend/family member before sending a single sen.",
+        caseLink: "Pre-scam prevention: Pausing 2 minutes to verify independently stops instant transfers you can't reverse."
+      },
+      {
+        id: 6,
+        title: "Fake Job / Staggered Fee Offer",
+        category: "Job & Upfront Fee Scam",
+        channel: "Messaging / Online Ad",
+        riskRM: 2100,
+        situation: "A recruiter offers you RM300/day for simple 'product rating' tasks from home—or promises a fast RM90,000 business loan—but asks you to pay staggered upfront registration/processing fees first.",
+        evidenceType: "chat",
+        evidence: {
+          app: "Telegram Recruiter",
+          sender: "HR Global Task MY",
+          message: "Congrats! Earn RM300–RM800/day just liking posts! Before unlocking your first payout, transfer RM350 registration & processing fee to activate your VIP task tier."
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / HIGH RISK",
+        inspectorClue: "🔍 Field Inspector Scan: Real employers and legitimate licensed lenders do NOT demand staggered upfront transfers into personal accounts before paying you.",
+        explanation: "Upfront fee traps hook victims with easy money or urgent financial relief, then keep asking for 'one more fee' (processing, tax, stamping) until savings are drained.",
+        warningSigns: [
+          "Unrealistic income for effortless online tasks",
+          "Upfront or staggered fees required before payout",
+          "Unverified recruiter or agency",
+          "Requests for sensitive documents (SSM, bank statements) + fees"
+        ],
+        recommendedAction: "Verify employers and licensed lenders independently. Never pay unexplained upfront fees to unlock a job or loan.",
+        caseLink: "Real Victim Case: Siti Nur Aisyah Sokri (31) paid RM2,100 in staggered fees for a promised RM90,000 business loan while facing arrears."
+      },
+      {
+        id: 7,
+        title: "Urgent OTP / TAC Phone Call",
+        category: "Credential Theft / Social Engineering",
+        channel: "Phone Call",
+        riskRM: 3000,
+        situation: "Someone claiming to be a bank fraud officer calls you in a panic, saying RM3,000 is being deducted right now and asks you to read out the 6-digit OTP / TAC SMS you just received to 'cancel' it.",
+        evidenceType: "call",
+        evidence: {
+          caller: "Bank Security Desk (Claimed)",
+          number: "+60 3-7800 XXXX",
+          transcript: "“Sir/Ma'am, someone is hacking your account! Quick—read me the 6-digit TAC/OTP code that just popped up on your screen so I can block the transaction!”"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM",
+        inspectorClue: "🔍 Field Inspector Scan: An OTP/TAC authorizes transactions—it NEVER cancels them! Reading it aloud hands the scammer the final key to drain your account.",
+        explanation: "Banks will NEVER call and ask for your OTP, TAC, Secure2u approval, PIN, or password. Scammers trigger a real login or transfer and trick you into reading them the code.",
+        warningSigns: [
+          "Direct request for OTP, TAC, or authentication approval",
+          "High-stress panic and intimidation",
+          "Unverified incoming caller claiming to be bank security"
+        ],
+        recommendedAction: "Hang up immediately. Never share OTP/TAC/PIN codes with anyone. Open your official banking app or call the number on the back of your card.",
+        caseLink: "Bank & PDRM guidance: Protecting credentials prevents unauthorised millisecond transfers before they start."
+      },
+      {
+        id: 8,
+        title: "Fake Parcel Delivery Fee SMS",
+        category: "Smishing / Delivery Scam",
+        channel: "SMS Message",
+        riskRM: 1200,
+        situation: "You receive an SMS saying your parcel is stuck at the warehouse due to an incomplete address and asks you to pay a small RM3.50 redelivery fee via a link using your debit/credit card.",
+        evidenceType: "sms",
+        evidence: {
+          sender: "+60 19-552 0194",
+          time: "10:14 AM",
+          message: "MY-POST: Your parcel could not be delivered (incomplete address). Update address & pay RM3.50 redelivery fee within 24h: https://mypost-track-fee.top/pay"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / SUSPICIOUS",
+        inspectorClue: "🔍 Field Inspector Scan: The tiny 'RM3.50' fee is bait to steal your full debit/credit card number and CVV on a fake '.top' webpage!",
+        explanation: "Delivery smishing lures you with a small, harmless-sounding fee. Once you enter your card details on the spoofed site, scammers make large unauthorised charges.",
+        warningSigns: [
+          "Unexpected payment request for a parcel you didn't track",
+          "Unverified non-official tracking domain (.top)",
+          "Pressure to pay within 24 hours",
+          "Sent from a random mobile number"
+        ],
+        recommendedAction: "Do not click the link. Open the courier's official app or type their official website directly into your browser to check any real tracking number.",
+        caseLink: "Bank Fraud Representative insight: 'Without them clicking the link, the scammer will not be successful.'"
+      },
+      {
+        id: 9,
+        title: "Independent Bank Verification",
+        category: "Safe Security Habit",
+        channel: "Official Banking App",
+        riskRM: 0,
+        situation: "A customer receives an unexpected alert about a suspicious RM1,500 transaction. Instead of clicking any link or calling the number inside the message, they close it, open their official bank app directly, and call the verified hotline on the back of their bank card.",
+        evidenceType: "safe_action",
+        evidence: {
+          action1: "Ignored the link & phone number in the message",
+          action2: "Opened the official banking app independently",
+          action3: "Called the official hotline printed on their bank card"
+        },
+        correct: "SAFE",
+        correctLabel: "SAFE / LEGITIMATE ACTION",
+        inspectorClue: "🔍 Field Inspector Scan: Textbook cybersecurity! Independently navigating to official channels completely neutralizes spoofed links and fake caller IDs.",
+        explanation: "Independent verification is the safest way to respond to any unexpected banking alert. It ensures you are talking to your real bank—not an impersonator.",
+        warningSigns: [
+          "No red flags in the customer's response—this is best-practice behaviour!",
+          "Always verify through official apps or card-back numbers"
+        ],
+        recommendedAction: "Keep practicing this exact habit! And if a genuine unauthorised transaction occurs, trigger your banking app's Kill Switch and call NSRC 997 fast.",
+        caseLink: "Pre-scam prevention: Independent verification stops scams before a single sen leaves your account."
+      },
+      {
+        id: 10,
+        title: "Money Mule Account Recruitment",
+        category: "Illegal Money Mule Trap",
+        channel: "Social Media / Friend Offer",
+        riskRM: 3000,
+        situation: "Someone offers to pay you RM500/week just to 'rent' your personal bank account or ATM card so they can receive and forward funds for their 'online business'.",
+        evidenceType: "chat",
+        evidence: {
+          app: "Social DM",
+          sender: "FastCash_Agent_MY",
+          message: "Need extra pocket money? Just let us use your unused bank account to receive & forward payments. Easy RM500 every week, zero work needed!"
+        },
+        correct: "SCAM",
+        correctLabel: "SCAM / ILLEGAL FINANCIAL ACTIVITY RISK",
+        inspectorClue: "🔍 Field Inspector Scan: Letting anyone use your bank account makes YOU a Money Mule—a serious criminal offence that gets your name blacklisted on the banking fraud portal!",
+        explanation: "Scammers rely on rented mule accounts to layer stolen money in milliseconds and hide their identity. When PDRM traces the money, the mule account holder faces arrest, frozen funds, and permanent banking blacklists.",
+        warningSigns: [
+          "Payment offered simply to rent or lend your bank account",
+          "Unclear or secretive source of incoming funds",
+          "Instructions to forward money to other unknown accounts"
+        ],
+        recommendedAction: "Say NO immediately. Never lend your bank account, ATM card, or online banking login to anyone—even friends. Report mule recruitment to PDRM.",
+        caseLink: "Bank Fraud Representative insight: 'Once your name is already in that fraud portal... they [banks] may not want you as a customer because you already have a negative record.'"
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       4. COMIC EPISODES, QUIZZES, DATASET & THREE PERSPECTIVES DATA
+       ----------------------------------------------------------------------- */
+    const COMIC_EPISODES = [
+      {
+        id: 0,
+        badge: "EPISODE 1",
+        title: "The Too-Good-To-Be-True Trap",
+        subtitle: "How hesitation turns into one costly tap...",
+        lesson: "Scammers combine low prices, fake reviews, and urgency to rush you into an instant transfer before you check Semak Mule.",
+        panels: [
+          {
+            caption: "PANEL 1 • THE BAIT",
+            speaker: "Buyer",
+            bubble: "Whoa! A secondhand Apple Watch for RM300 on FB Marketplace?! And their Telegram has 500 glowing reviews!",
+            sfx: "PING! ✨",
+            bg: "#FEF9C3",
+            art: `
+              <rect x="22" y="18" width="60" height="84" rx="10" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5"/>
+              <rect x="28" y="28" width="48" height="62" rx="5" fill="#FFFBEB"/>
+              <text x="52" y="54" text-anchor="middle" font-size="22">⌚</text>
+              <text x="52" y="75" text-anchor="middle" fill="#DC2626" font-size="10" font-family="Fredoka" font-weight="700">RM300!</text>
+              <circle cx="145" cy="58" r="24" fill="#FDE68A" stroke="#7F1D1D" stroke-width="2.5"/>
+              <circle cx="137" cy="54" r="2.6" fill="#7F1D1D"/>
+              <circle cx="153" cy="54" r="2.6" fill="#7F1D1D"/>
+              <circle cx="145" cy="66" r="4" fill="#EF4444"/>
+              <text x="145" y="102" text-anchor="middle" fill="#92400E" font-size="10" font-family="Fredoka" font-weight="700">TEMPTED!</text>
+            `
+          },
+          {
+            caption: "PANEL 2 • THE PUSH",
+            speaker: "Scammer",
+            bubble: "Hurry! Pay by Instant Transfer now—plus a small processing deposit—before someone else grabs it!",
+            sfx: "RUSH! ⚡",
+            bg: "#FEE2E2",
+            art: `
+              <path d="M35 88 C35 50, 85 50, 85 88 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+              <circle cx="60" cy="46" r="18" fill="#FEF3C7" stroke="#7F1D1D" stroke-width="2.4"/>
+              <rect x="46" y="40" width="28" height="9" rx="4.5" fill="#7F1D1D"/>
+              <circle cx="53" cy="44.5" r="2" fill="#FACC15"/>
+              <circle cx="67" cy="44.5" r="2" fill="#FACC15"/>
+              <text x="142" y="50" text-anchor="middle" fill="#991B1B" font-size="11" font-family="Fredoka" font-weight="700">FAKE REVIEWS</text>
+              <text x="142" y="70" text-anchor="middle" font-size="18">⭐⭐⭐⭐⭐</text>
+              <text x="142" y="90" text-anchor="middle" fill="#DC2626" font-size="9" font-family="JetBrains Mono" font-weight="800">(BOT ACCOUNTS!)</text>
+            `
+          },
+          {
+            caption: "PANEL 3 • THE TAP",
+            speaker: "Buyer",
+            bubble: "Okay, tapping Transfer... wait—why is he asking for ANOTHER payment? Oh no, he blocked me!",
+            sfx: "WHOOSH! 💸",
+            bg: "#FEF3C7",
+            art: `
+              <rect x="26" y="32" width="76" height="44" rx="10" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="64" y="59" text-anchor="middle" fill="#FEF08A" font-size="12" font-family="Fredoka" font-weight="700">TRANSFER ✓</text>
+              <path d="M108 54 L148 34" stroke="#DC2626" stroke-width="3" stroke-dasharray="5 3"/>
+              <g transform="translate(132, 22) rotate(12)">
+                <rect width="58" height="30" rx="6" fill="#FACC15" stroke="#7F1D1D" stroke-width="2"/>
+                <text x="29" y="19" text-anchor="middle" fill="#7F1D1D" font-size="10" font-family="Fredoka" font-weight="700">-RM1,700</text>
+              </g>
+              <text x="145" y="92" text-anchor="middle" fill="#991B1B" font-size="10" font-family="Fredoka" font-weight="700">GONE IN 0.01s!</text>
+            `
+          }
+        ]
+      },
+      {
+        id: 1,
+        badge: "EPISODE 2",
+        title: "Millisecond Money & The Mule Maze",
+        subtitle: "Why getting a refund is the hardest battle...",
+        lesson: "Instant transfers move by the millisecond into layered mule accounts. Fewer than 10% of stolen funds are recovered.",
+        panels: [
+          {
+            caption: "PANEL 1 • BANK COUNTER",
+            speaker: "Victim",
+            bubble: "I just sent an instant QR transfer to a scammer! Can the bank freeze it like a cheque?",
+            sfx: "PANIC! 😰",
+            bg: "#FEF9C3",
+            art: `
+              <rect x="24" y="24" width="68" height="62" rx="10" fill="#FACC15" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="58" y="52" text-anchor="middle" font-size="24">🏦</text>
+              <text x="58" y="74" text-anchor="middle" fill="#7F1D1D" font-size="9" font-family="Fredoka" font-weight="700">BANK DESK</text>
+              <circle cx="145" cy="54" r="22" fill="#FECACA" stroke="#7F1D1D" stroke-width="2.4"/>
+              <text x="145" y="61" text-anchor="middle" font-size="22">😢</text>
+              <text x="145" y="94" text-anchor="middle" fill="#991B1B" font-size="9.5" font-family="Fredoka" font-weight="700">INSTANT QR</text>
+            `
+          },
+          {
+            caption: "PANEL 2 • MILLISECOND EXIT",
+            speaker: "Bank Officer",
+            bubble: "Funds don't leave by the second—they leave by the MILLISECOND! Scammers bounce it across mule accounts right away.",
+            sfx: "ZAP! ⚡",
+            bg: "#FEE2E2",
+            art: `
+              <rect x="18" y="34" width="46" height="32" rx="7" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/>
+              <text x="41" y="54" text-anchor="middle" fill="#FEF08A" font-size="8.5" font-family="Fredoka" font-weight="700">MULE 1</text>
+              <path d="M66 50 L84 50" stroke="#7F1D1D" stroke-width="2.5"/>
+              <rect x="86" y="34" width="46" height="32" rx="7" fill="#FACC15" stroke="#7F1D1D" stroke-width="2"/>
+              <text x="109" y="54" text-anchor="middle" fill="#7F1D1D" font-size="8.5" font-family="Fredoka" font-weight="700">MULE 2</text>
+              <path d="M134 50 L150 50" stroke="#7F1D1D" stroke-width="2.5"/>
+              <circle cx="170" cy="50" r="18" fill="#7F1D1D"/>
+              <text x="170" y="55" text-anchor="middle" fill="#FACC15" font-size="14">💨</text>
+              <text x="100" y="90" text-anchor="middle" fill="#991B1B" font-size="9.5" font-family="JetBrains Mono" font-weight="800">LAYERED IN MILLISECONDS</text>
+            `
+          },
+          {
+            caption: "PANEL 3 • THE REALITY",
+            speaker: "PDRM Officer",
+            bubble: "We handle ~30 reports a day with ~20 officers. Even with CCIS & Bukit Aman tracing, under 10% of losses are recovered.",
+            sfx: "< 10% 📊",
+            bg: "#FEF3C7",
+            art: `
+              <circle cx="52" cy="52" r="24" fill="#FDE047" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="52" y="60" text-anchor="middle" font-size="24">🚔</text>
+              <rect x="96" y="26" width="88" height="54" rx="10" fill="#FFFFFF" stroke="#7F1D1D" stroke-width="2.4"/>
+              <text x="140" y="49" text-anchor="middle" fill="#DC2626" font-size="18" font-family="Fredoka" font-weight="700">&lt; 10%</text>
+              <text x="140" y="67" text-anchor="middle" fill="#7F1D1D" font-size="8.5" font-family="JetBrains Mono" font-weight="700">OF RM72M RECOVERED</text>
+            `
+          }
+        ]
+      },
+      {
+        id: 2,
+        badge: "EPISODE 3",
+        title: "Detective RM's 3-Shield Defense!",
+        subtitle: "How YOU beat scammers before they win!",
+        lesson: "Pre-scam prevention is your strongest shield: check Semak Mule, never open unknown APKs, and call NSRC 997 fast!",
+        panels: [
+          {
+            caption: "PANEL 1 • CHECK FIRST",
+            speaker: "Detective RM",
+            bubble: "Before paying any stranger, run their bank account or phone number through PDRM's Semak Mule portal!",
+            sfx: "SCAN! 🔍",
+            bg: "#FEF9C3",
+            art: `
+              <circle cx="54" cy="54" r="24" fill="#FACC15" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="54" y="62" text-anchor="middle" font-size="24">🕵️</text>
+              <rect x="94" y="28" width="90" height="52" rx="10" fill="#FFFBEB" stroke="#15803D" stroke-width="2.5"/>
+              <text x="139" y="50" text-anchor="middle" fill="#15803D" font-size="10.5" font-family="Fredoka" font-weight="700">SEMAK MULE</text>
+              <text x="139" y="68" text-anchor="middle" fill="#7F1D1D" font-size="9" font-family="JetBrains Mono" font-weight="700">VERIFY FIRST ✓</text>
+            `
+          },
+          {
+            caption: "PANEL 2 • ZERO CLICKS",
+            speaker: "Detective RM",
+            bubble: "See a suspicious .APK file or 'urgent bank suspension' link? Trash it! Trojan viruses sit quietly once opened.",
+            sfx: "BLOCKED! 🛡️",
+            bg: "#FEE2E2",
+            art: `
+              <rect x="26" y="28" width="66" height="48" rx="10" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="59" y="56" text-anchor="middle" fill="#FEF08A" font-size="11" font-family="JetBrains Mono" font-weight="800">.APK ✕</text>
+              <circle cx="144" cy="52" r="26" fill="#FDE047" stroke="#7F1D1D" stroke-width="2.5"/>
+              <text x="144" y="61" text-anchor="middle" font-size="26">🛡️</text>
+              <text x="144" y="94" text-anchor="middle" fill="#15803D" font-size="9.5" font-family="Fredoka" font-weight="700">MONEY SAFE!</text>
+            `
+          },
+          {
+            caption: "PANEL 3 • ACT IN MINUTES",
+            speaker: "Detective RM",
+            bubble: "If a scam happens: hit your banking Kill Switch, dial NSRC 997 immediately, and file a police report!",
+            sfx: "CALL 997! 🚨",
+            bg: "#FEF3C7",
+            art: `
+              <rect x="24" y="24" width="152" height="62" rx="14" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.8"/>
+              <text x="100" y="48" text-anchor="middle" fill="#FEF08A" font-size="10" font-family="JetBrains Mono" font-weight="800">NATIONAL SCAM RESPONSE</text>
+              <text x="100" y="74" text-anchor="middle" fill="#FFFFFF" font-size="24" font-family="Fredoka" font-weight="700">📞 NSRC 997</text>
+            `
+          }
+        ]
+      }
+    ];
+
+    const COMIC_QUIZZES = [
+      {
+        q: "Quick Comic Check: Why did the buyer fall for the RM300 Apple Watch ad?",
+        options: [
+          { text: "Trusted fake Telegram reviews & rushed into an instant transfer", correct: true },
+          { text: "Paid through an official platform with buyer protection", correct: false }
+        ],
+        feedback: "Spot on! Scammers move buyers off-platform to Telegram channels packed with fake reviews."
+      },
+      {
+        q: "Quick Comic Check: Why couldn't the bank reverse the QR / instant transfer like a cheque?",
+        options: [
+          { text: "Funds exit in milliseconds and are layered across mule accounts", correct: true },
+          { text: "Banks only process refunds on weekends", correct: false }
+        ],
+        feedback: "Exactly! Once instant funds hit mule accounts and are withdrawn, fewer than 10% are recovered."
+      },
+      {
+        q: "Quick Comic Check: What is the national scam response hotline to call immediately?",
+        options: [
+          { text: "NSRC 997 (alongside activating your bank's Kill Switch)", correct: true },
+          { text: "Wait a week to see if the scammer replies", correct: false }
+        ],
+        feedback: "Yes! Fast action via your banking Kill Switch, NSRC 997, and a police report gives the best shot at freezing remaining funds."
+      }
+    ];
+
+    const RESEARCH_DATASET = [
+      {
+        id: "DS-01",
+        category: "VICTIM",
+        title: "Siti Nur Aisyah Sokri (31) — Business Loan Scam",
+        channel: "In-person meeting + Messaging",
+        loss: "RM2,100 (staggered fees for promised RM90,000 loan)",
+        refundStatus: "Full Refund (Rare — confronted scammer; still reported to bank)",
+        keyFactor: "Financial pressure (bank, supplier & PayLater arrears); handed over SSM & bank statements."
+      },
+      {
+        id: "DS-02",
+        category: "VICTIM",
+        title: "Mohammad Noor Rabbani (29) — Marketplace / Telegram Scam",
+        channel: "Facebook Marketplace → Telegram",
+        loss: "RM1,700 (started from RM300 Apple Watch ad, repeat payments)",
+        refundStatus: "Full Refund after ~1 Year (account owner traced)",
+        keyFactor: "Trusted fake Telegram buyer reviews; realised ~30 mins later; reported to police next day."
+      },
+      {
+        id: "DS-03",
+        category: "VICTIM",
+        title: "Encik Harith — Streetwear Resell Restock Scam",
+        channel: "Online Sellers + QR / Instant Transfer",
+        loss: "RM8,000–RM10,000 order (RM5k–RM10k/month across sellers)",
+        refundStatus: "No Refund (Maybank could not freeze/reverse instant QR transfer)",
+        keyFactor: "Ordered Supreme/Carhartt restocks, received 1 Uniqlo flannel shirt; instant transfer unlike cheques."
+      },
+      {
+        id: "DS-04",
+        category: "BANK",
+        title: "Real-Time Settlement Speed & Refund Odds",
+        channel: "DuitNow QR / Instant Transfers",
+        loss: "Funds exit 'by millisecond', not by second",
+        refundStatus: "Very Unlikely ('If 10, maybe 1 or 2 that's all')",
+        keyFactor: "Immediate withdrawals, mule layering, commingled balances, and court SOP delays."
+      },
+      {
+        id: "DS-05",
+        category: "BANK",
+        title: "Trojan APK & Mule Fraud Portal Consequence",
+        channel: "Malicious Links / APK Downloads / Mule Accounts",
+        loss: "Silent phone compromise or permanent negative banking record",
+        refundStatus: "Pre-Scam Prevention Priority (Kill Switch + NSRC 997)",
+        keyFactor: "Trojans sit quietly after clicking; flagged mule names remain on the banking fraud portal."
+      },
+      {
+        id: "DS-06",
+        category: "POLICE",
+        title: "Selangor Scam Loss & Recovery Benchmark",
+        channel: "Commercial Crime Reports (Selangor)",
+        loss: "RM72,000,000 reported loss in Selangor (this year)",
+        refundStatus: "Under 10% Recovered",
+        keyFactor: "Only remaining balances caught before cash-out can be frozen via CCIS / Bukit Aman."
+      },
+      {
+        id: "DS-07",
+        category: "POLICE",
+        title: "Enforcement Workload & Tracing Limits",
+        channel: "PDRM Commercial Crime + MCMC Referrals",
+        loss: "~30 reports/day handled by ~20 officers (24-hour shift)",
+        refundStatus: "E-wallets leave receipts; Crypto wallets harder to trace",
+        keyFactor: "Social media / Facebook ad scams are referred to MCMC; public urged to check Semak Mule."
+      }
+    ];
+
+    const PERSPECTIVE_THEMES = [
+      {
+        id: 'awareness',
+        label: '1. Scam Awareness',
+        victim: 'Victims initially felt hesitation ("too good to be true"), but financial urgency, persuasive officers, or fake Telegram reviews tipped hesitation into belief.',
+        bank: 'Emphasises recognising "too good to be true" offers and silent Trojan APK traps before clicking.',
+        police: 'Urges public vigilance against fake links, credential sharing, and checking accounts on Semak Mule first.',
+        synthesis: 'Alignment: All three agree awareness before tapping Transfer is the decisive line of defence.'
+      },
+      {
+        id: 'prevention',
+        label: '2. Scam Prevention',
+        victim: 'Often discovered red flags only after sending staggered fees, repeat payments, or opening parcels.',
+        bank: 'Prioritises pre-scam prevention ("Without them clicking the link, the scammer will not be successful") alongside banking Kill Switches.',
+        police: 'Promotes Semak Mule screening and refers fraudulent social media / Facebook ad accounts to MCMC.',
+        synthesis: 'Gap: Real-time transfers execute faster than victims can second-guess an offer.'
+      },
+      {
+        id: 'losses',
+        label: '3. Financial Losses & Refunds',
+        victim: 'Varied drastically: Siti recovered RM2,100 after confronting the scammer; Rabbani waited ~1 year for RM1,700; Encik Harith lost RM5k–RM10k/month with no refund.',
+        bank: 'Notes full refunds are "very, very unlikely—if 10, maybe one or two" due to millisecond exits and immediate cash-outs.',
+        police: 'Reports under 10% recovery rate (including under 10% of RM72 million reported loss in Selangor this year).',
+        synthesis: 'Hard Reality: Full refunds are rare exceptions, never guaranteed.'
+      },
+      {
+        id: 'reporting',
+        label: '4. Reporting Procedures',
+        victim: 'Encik Harith reported his QR transfer to Maybank; Rabbani went to the police station the next day; Siti reported to the bank even after confronting the scammer.',
+        bank: 'Highlights banking app Kill Switch and rapid reporting to NSRC 997 to coordinate blocks.',
+        police: 'Logs cases through CCIS for Bukit Aman monitoring to attempt freezing any remaining mule balances.',
+        synthesis: 'Critical Factor: Minutes matter—reporting fast gives the only real shot at freezing leftover funds.'
+      },
+      {
+        id: 'support',
+        label: '5. Victim Impact & Support',
+        victim: 'Deep emotional strain: Siti faced stress while her child was warded and had to borrow money; Harith felt sad and frustrated before treating losses as resell risk.',
+        bank: 'Guides customers on post-incident steps while explaining why instant transfers cannot be reversed like cheques.',
+        police: 'Handles high daily report volume (~30 reports/day) while navigating multi-step SOP and court procedures for fund returns.',
+        synthesis: 'Area for Improvement: Faster victim guidance and realistic expectations around recovery timelines.'
+      },
+      {
+        id: 'investigation',
+        label: '6. Investigation Challenges',
+        victim: 'Victims face long waits (e.g., ~1 year for Rabbani) and uncertainty over whether money will ever return.',
+        bank: 'Mule layering, instant withdrawals, and commingled balances across multiple victims complicate recovery.',
+        police: '~20 investigators on 24-hour shift face ~30 reports/day; e-wallets leave receipts, but crypto wallets are far harder to trace.',
+        synthesis: 'Bottleneck: High caseloads + millisecond layering + cross-platform tracing limits.'
+      },
+      {
+        id: 'education',
+        label: '7. Public Education',
+        victim: 'Real-world stories show anyone—online sellers, students, or business owners—can be targeted when stressed or busy.',
+        bank: 'Educates users on Kill Switch, Trojan APKs, and why mule accounts leave a lasting negative record in the fraud portal.',
+        police: 'Encourages routine Semak Mule checks and avoiding unverified social media ads or links.',
+        synthesis: 'Opportunity: Interactive tools like this game bridge the gap between awareness campaigns and daily habits.'
+      },
+      {
+        id: 'responsibility',
+        label: '8. Shared Responsibilities',
+        victim: 'Verify independently, avoid rushing instant transfers, and report immediately via NSRC 997.',
+        bank: 'Maintain fraud monitoring, Kill Switch tools, fraud-portal flagging, and pre-scam customer education.',
+        police: 'Trace mule trails via CCIS/Bukit Aman, enforce commercial crime laws, and coordinate takedowns with MCMC.',
+        synthesis: 'Conclusion: Stopping scams takes all three—vigilant users, proactive banks, and coordinated enforcement.'
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       5. APPLICATION STATE & SESSION PERSISTENCE
+       ----------------------------------------------------------------------- */
+    const state = {
+      currentPage: 'welcome',
+      confidenceRating: null,
+      currentScenarioIdx: 0,
+      selectedOption: null,
+      hasSubmittedCurrent: false,
+      answers: [],
+      score: 0,
+      walletRM: 10000,
+      streak: 0,
+      maxStreak: 0,
+      fieldToolsLeft: 3,
+      hintUsedForCurrent: false,
+      openerStep: 0,
+      gameCompleted: false,
+      activeResearchTab: 'victims',
+      activeComparisonTheme: 'awareness',
+      activeComicEp: 0,
+      comicQuizAnswered: {},
+      datasetFilter: 'ALL',
+      datasetSearch: '',
+      datasetCopied: false,
+      labStatus: 'idle',
+      labMs: 0,
+      labHop: 0,
+      labSavedRM: 0,
+      labAttempts: 0,
+      labBestMs: null,
+      labMessage: ''
+    };
+
+    function saveSession() {
+      try {
+        sessionStorage.setItem('moneyScamGameState_v2', JSON.stringify({
+          confidenceRating: state.confidenceRating,
+          currentScenarioIdx: state.currentScenarioIdx,
+          answers: state.answers,
+          score: state.score,
+          walletRM: state.walletRM,
+          streak: state.streak,
+          maxStreak: state.maxStreak,
+          fieldToolsLeft: state.fieldToolsLeft,
+          gameCompleted: state.gameCompleted
+        }));
+      } catch (e) {}
+    }
+
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem('moneyScamGameState_v2');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        Object.assign(state, parsed);
+      } catch (e) {}
+    }
+
+    function resetGame() {
+      SoundFX.click();
+      state.confidenceRating = null;
+      state.currentScenarioIdx = 0;
+      state.selectedOption = null;
+      state.hasSubmittedCurrent = false;
+      state.answers = [];
+      state.score = 0;
+      state.walletRM = 10000;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.fieldToolsLeft = 3;
+      state.hintUsedForCurrent = false;
+      state.gameCompleted = false;
+      saveSession();
+      navigateTo('pregame');
+    }
+
+    function startNewOrContinue() {
+      SoundFX.coin();
+      if (!musicPlaying) {
+        musicPlaying = true;
+        getAudioCtx();
+        startMusicLoop();
+      }
+      if (state.gameCompleted) {
+        resetGame();
+      } else if (state.confidenceRating !== null && state.answers.length > 0) {
+        navigateTo('game');
+      } else {
+        navigateTo('pregame');
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       6. NAVIGATION & HEADER HUD UPDATES
+       ----------------------------------------------------------------------- */
+    function toggleMobileMenu(force) {
+      const m = document.getElementById('mobile-menu');
+      if (!m) return;
+      if (typeof force === 'boolean') m.classList.toggle('hidden', !force);
+      else m.classList.toggle('hidden');
+    }
+
+    function updateHeaderUI() {
+      const walletPill = document.getElementById('header-wallet-pill');
+      const walletVal = document.getElementById('header-wallet-val');
+      const scorePill = document.getElementById('header-score-pill');
+      const scoreVal = document.getElementById('header-score-val');
+
+      const showHud = state.currentPage === 'game' || state.answers.length > 0;
+      if (walletPill) {
+        walletPill.classList.toggle('hidden', !showHud);
+        walletPill.classList.toggle('flex', showHud);
+      }
+      if (scorePill) {
+        scorePill.classList.toggle('hidden', !showHud);
+        scorePill.classList.toggle('flex', showHud);
+      }
+      if (walletVal) walletVal.textContent = `RM${state.walletRM.toLocaleString()}`;
+      if (scoreVal) scoreVal.textContent = `${state.score}/100`;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === state.currentPage;
+        btn.classList.toggle('nav-btn-active', isMatch);
+      });
+    }
+
+    function navigateTo(page) {
+      SoundFX.click();
+      if (labRafId && page !== 'lab') {
+        cancelAnimationFrame(labRafId);
+        labRafId = null;
+        if (state.labStatus === 'running') state.labStatus = 'idle';
+      }
+      state.currentPage = page;
+      updateHeaderUI();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const pageTips = {
+        welcome:      'Hi! Ready to protect your RM10,000 from scammers? 💛❤️',
+        howto:        'Simple rules: inspect the clues, choose wisely, and score 100 pts! ✨',
+        pregame:      'Be honest—we will compare your confidence with your real score! 🎯',
+        comic:        'Read our 3-episode Scam Comic and try the bonus Comic Check! 💬',
+        dataset:      'Search, explore charts, and copy our verified Malaysian scam dataset! 📊',
+        lab:          'Test your reflexes! Can you freeze RM10,000 before millisecond layering? ⚡',
+        research:     'Explore our verified Jejak Wang Lesap interview findings here! 🔎',
+        perspectives: 'Compare Victims, Bank Officers & PDRM side-by-side! ⚖️',
+        report:       'Let’s see your awareness level and how much Ringgit you saved! 🏆',
+        takeaways:    'Remember: Semak Mule, Kill Switch & NSRC 997! 🚨'
+      };
+      if (pageTips[page]) showMascotPop(pageTips[page]);
+    }
+
+    /* -----------------------------------------------------------------------
+       7. PAGE 1: WELCOME SCREEN + INTERACTIVE "1-TAP TRAP" OPENER
+       ----------------------------------------------------------------------- */
+    function advanceOpener() {
+      SoundFX.click();
+      state.openerStep = (state.openerStep + 1) % 4;
+      if (state.openerStep === 3) {
+        SoundFX.wrong();
+        triggerDamageFlash();
+        spawnMiniRinggitPop(3, 'loss', '💸 Gone in 0.01s!');
+      } else {
+        spawnMiniRinggitPop(2, 'cheer');
+      }
+      render();
+    }
+
+    function renderWelcomePage() {
+      const openerSteps = [
+        {
+          badge: "0:00 – 0:06 • SCROLLING",
+          quote: "“Hmm... this deal looks super tempting. Wait—does it feel a bit too good to be true?”",
+          btn: "Weigh Decision →",
+          bg: "bg-yellow-100 border-amber-400 text-red-950"
+        },
+        {
+          badge: "0:06 – 0:11 • DOUBT → BELIEF",
+          quote: "“Hmm... actually it looks pretty convincing. Look at all those 5-star reviews—I can trust this!”",
+          btn: "Tap 'Transfer' →",
+          bg: "bg-amber-100 border-orange-500 text-red-950"
+        },
+        {
+          badge: "0:11 – 0:16 • THE TRAP",
+          quote: "“I tapped Transfer... and suddenly it all went blank. Blocked. Money gone.”",
+          btn: "See The Question →",
+          bg: "bg-red-600 border-red-950 text-yellow-200"
+        },
+        {
+          badge: "0:27 – 0:38 • THE RESEARCH QUESTION",
+          quote: "“One tap from hesitation to belief. Once money leaves in milliseconds, do you really get your money back?”",
+          btn: "Replay Story Opener ↺",
+          bg: "bg-red-950 border-red-950 text-yellow-300"
+        }
+      ];
+      const op = openerSteps[state.openerStep];
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <!-- Hero Sticker Card -->
+          <div class="sticker-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <!-- Left Copy -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">
+                  <span>🇲🇾 MALAYSIAN SCAM AWARENESS GAME</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-cute font-bold text-red-950 leading-tight">
+                  Money Scam — <span class="text-red-600">Do You Get Your Money Back?</span>
+                </h1>
+
+                <p class="text-base sm:text-lg font-cute font-semibold text-red-800">
+                  Think Before You Click. How well can you spot an online scam before your Ringgit disappears?
+                </p>
+
+                <p class="text-sm text-red-950/85 leading-relaxed font-medium">
+                  Online scams are becoming increasingly sophisticated. A message, phone call, or online offer that appears genuine could put your savings and personal data at risk. Protect your <strong>RM10,000 wallet</strong> across 10 realistic scenarios and uncover what our research reveals from <strong>scam victims, banking fraud specialists, and PDRM</strong>.
+                </p>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="startNewOrContinue()" class="btn-red px-7 py-3.5 rounded-2xl font-cute font-bold text-base sm:text-lg">
+                    🚀 ${state.answers.length > 0 && !state.gameCompleted ? 'Continue Challenge' : 'Start Game!'}
+                  </button>
+                  <button onclick="navigateTo('howto')" class="btn-yellow px-5 py-3.5 rounded-2xl font-cute font-bold text-sm sm:text-base">
+                    📖 How to Play
+                  </button>
+                  <button onclick="triggerDetectiveTip()" class="px-4 py-3.5 rounded-2xl bg-white hover:bg-yellow-100 border-3 border-red-950 text-red-950 font-cute font-bold text-sm shadow-[0_4px_0_#7F1D1D] transition">
+                    ✨ Pop Ringgit &amp; Tip!
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Cute Scammer vs. Victim & Duit Ringgit SVG -->
+              <div class="lg:col-span-5">
+                <div class="rounded-3xl bg-yellow-200 border-3 border-red-950 p-4 shadow-[0_5px_0_#7F1D1D]">
+                  <svg viewBox="0 0 320 230" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sunburst Glow -->
+                    <circle cx="160" cy="115" r="88" fill="#FEF9C3" stroke="#FACC15" stroke-width="3" stroke-dasharray="8 6"/>
+                    <!-- Cute Flying RM50 Note -->
+                    <g transform="translate(105, 16) rotate(-7)">
+                      <rect width="110" height="52" rx="10" fill="#FDE047" stroke="#7F1D1D" stroke-width="3"/>
+                      <circle cx="28" cy="26" r="12" fill="#FFFBEB" stroke="#7F1D1D" stroke-width="2"/>
+                      <text x="28" y="31" text-anchor="middle" font-size="14">😊</text>
+                      <text x="72" y="25" text-anchor="middle" fill="#7F1D1D" font-family="Fredoka" font-weight="700" font-size="15">RM100</text>
+                      <text x="72" y="39" text-anchor="middle" fill="#DC2626" font-family="JetBrains Mono" font-weight="800" font-size="8">PROTECT ME!</text>
+                    </g>
+                    <!-- Left: Sneaky Scammer -->
+                    <g transform="translate(22, 86)">
+                      <path d="M12 108 C12 60, 88 60, 88 108 Z" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
+                      <circle cx="50" cy="52" r="26" fill="#FEE2E2" stroke="#7F1D1D" stroke-width="3"/>
+                      <rect x="28" y="42" width="44" height="14" rx="7" fill="#7F1D1D"/>
+                      <circle cx="40" cy="49" r="3" fill="#FACC15"/>
+                      <circle cx="60" cy="49" r="3" fill="#FACC15"/>
+                      <path d="M40 64 Q50 58 60 64" fill="none" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round"/>
+                      <text x="50" y="126" text-anchor="middle" fill="#991B1B" font-family="Fredoka" font-weight="700" font-size="12">SCAMMER</text>
+                    </g>
+                    <!-- Center: Shield vs Hook -->
+                    <g transform="translate(132, 102)">
+                      <path d="M28 4 L52 14 L52 38 C52 54 28 66 28 66 C28 66 4 54 4 38 L4 14 Z" fill="#FACC15" stroke="#7F1D1D" stroke-width="3"/>
+                      <text x="28" y="43" text-anchor="middle" font-size="24">🛡️</text>
+                    </g>
+                    <!-- Right: Detective Player -->
+                    <g transform="translate(198, 86)">
+                      <path d="M12 108 C12 60, 88 60, 88 108 Z" fill="#FACC15" stroke="#7F1D1D" stroke-width="3"/>
+                      <circle cx="50" cy="52" r="26" fill="#FEF3C7" stroke="#7F1D1D" stroke-width="3"/>
+                      <circle cx="41" cy="49" r="3" fill="#7F1D1D"/>
+                      <circle cx="59" cy="49" r="3" fill="#7F1D1D"/>
+                      <path d="M42 60 Q50 67 58 60" fill="none" stroke="#7F1D1D" stroke-width="2.5" stroke-linecap="round"/>
+                      <rect x="26" y="20" width="48" height="10" rx="5" fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+                      <text x="50" y="126" text-anchor="middle" fill="#7F1D1D" font-family="Fredoka" font-weight="700" font-size="12">YOU (RM10k)</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 1-Tap Trap Opener + Recovery Reality -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div class="md:col-span-7 rounded-3xl border-3 p-5 shadow-[0_5px_0_#7F1D1D] transition-colors ${op.bg}">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-mono font-extrabold uppercase tracking-wide">${op.badge}</span>
+                <span class="text-xs font-mono font-bold opacity-80">Step ${state.openerStep + 1}/4</span>
+              </div>
+              <p class="font-cute font-bold text-lg sm:text-xl leading-snug mb-4">${op.quote}</p>
+              <button onclick="advanceOpener()" class="btn-yellow px-4 py-2 rounded-xl text-xs sm:text-sm font-cute font-bold">
+                ${op.btn}
+              </button>
+            </div>
+
+            <div class="md:col-span-5 sticker-card-yellow rounded-3xl p-5 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-extrabold uppercase text-red-700">📊 VERIFIED SELANGOR REALITY</span>
+                <div class="text-3xl font-cute font-bold text-red-600 mt-1">&lt; 10% Recovered</div>
+                <p class="text-xs sm:text-sm text-red-950/85 font-medium mt-1">
+                  Out of <strong>RM72 million</strong> in reported scam losses in Selangor this year, fewer than 10% were recovered.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <button onclick="navigateTo('lab')" class="btn-red px-3.5 py-2 rounded-xl text-xs font-cute font-bold">⚡ Try 0.01s Freeze Lab</button>
+                <button onclick="navigateTo('comic')" class="px-3.5 py-2 rounded-xl bg-white border-2 border-red-950 text-red-950 text-xs font-cute font-bold hover:bg-yellow-50">💬 Read Comic</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       8. PAGE 2: HOW TO PLAY
+       ----------------------------------------------------------------------- */
+    function renderHowToPlayPage() {
+      const steps = [
+        { num: "1", icon: "🕵️", title: "10 Realistic Cases", desc: "Inspect SMS alerts, phone calls, social media ads, Telegram chats, and banking actions." },
+        { num: "2", icon: "🔍", title: "Use Field Inspector (3x)", desc: "Stuck on a tricky case? Tap your Field Inspector scanner for a Semak Mule & red-flag clue!" },
+        { num: "3", icon: "⚖️", title: "Make Your Verdict", desc: "Choose whether the situation is SCAM, SAFE / LEGITIMATE, or NOT ENOUGH INFORMATION." },
+        { num: "4", icon: "💰", title: "Protect RM10,000", desc: "Correct answers earn +10 points and keep your savings safe. Wrong calls lose realistic RM amounts!" },
+        { num: "5", icon: "🔎", title: "Unlock Research Findings", desc: "Discover real Malaysian stories from scam victims, a Bank Fraud Representative, and PDRM." },
+        { num: "6", icon: "🏆", title: "Get Your Report", desc: "Compare your pre-game confidence against your actual scam detection score out of 100." }
+      ];
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">MISSION BRIEFING</span>
+            <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">How to Play 📖</h2>
+            <p class="text-sm text-red-950/80 font-medium mt-1">
+              Test your instincts like a digital investigator. No points are deducted for selecting <strong>Not Enough Information</strong> when it is the right call!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+              ${steps.map(s => `
+                <div class="rounded-2xl bg-yellow-50 border-2 border-red-950 p-4 shadow-[0_4px_0_#7F1D1D]">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-2xl">${s.icon}</span>
+                    <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-full bg-red-600 text-yellow-200">STEP ${s.num}</span>
+                  </div>
+                  <h3 class="font-cute font-bold text-red-950 text-base">${s.title}</h3>
+                  <p class="text-xs text-red-950/80 font-medium mt-1 leading-relaxed">${s.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Scoring Strip -->
+            <div class="mt-6 rounded-2xl bg-red-600 border-3 border-red-950 p-4 text-white flex flex-wrap items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm font-semibold">
+                <strong class="text-yellow-300 font-mono">SCORING:</strong> Correct = <strong>+10 pts</strong> • Incorrect = <strong>0 pts</strong> • Max Score = <strong>100 pts</strong>
+              </div>
+              <button onclick="startNewOrContinue()" class="btn-yellow px-6 py-2.5 rounded-xl font-cute font-bold text-sm">
+                🚀 Start Challenge →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       9. PAGE 3: PRE-GAME CONFIDENCE ASSESSMENT
+       ----------------------------------------------------------------------- */
+    function selectConfidence(rating) {
+      SoundFX.coin();
+      state.confidenceRating = rating;
+      saveSession();
+      spawnMiniRinggitPop(2, 'cheer');
+      render();
+    }
+
+    function beginChallenge() {
+      if (!state.confidenceRating) return;
+      SoundFX.coin();
+      if (!musicPlaying) {
+        musicPlaying = true;
+        getAudioCtx();
+        startMusicLoop();
+      }
+      navigateTo('game');
+    }
+
+    function renderPreGamePage() {
+      const levels = [
+        { val: 1, emoji: "😰", label: "Not confident at all" },
+        { val: 2, emoji: "🤔", label: "Slightly confident" },
+        { val: 3, emoji: "🙂", label: "Moderately confident" },
+        { val: 4, emoji: "😎", label: "Very confident" },
+        { val: 5, emoji: "🦸", label: "Extremely confident" }
+      ];
+
+      return `
+        <section class="animate-pop-in max-w-2xl mx-auto">
+          <div class="sticker-card rounded-3xl p-6 sm:p-9 text-center">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">PRE-GAME CHECK-IN</span>
+            <h2 class="text-2xl sm:text-4xl font-cute font-bold text-red-950 mt-3">
+              Before starting, how confident are you in identifying online scams?
+            </h2>
+            <p class="text-sm text-red-950/75 font-medium mt-2">
+              Your answer is recorded locally for this session so we can compare your confidence with your actual score at the end!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 mt-7">
+              ${levels.map(l => {
+                const active = state.confidenceRating === l.val;
+                return `
+                  <button onclick="selectConfidence(${l.val})"
+                    class="p-4 rounded-2xl border-3 transition flex sm:flex-col items-center justify-between sm:justify-center gap-2 ${
+                      active
+                        ? 'bg-red-600 border-red-950 text-yellow-200 shadow-[0_5px_0_#7F1D1D] -translate-y-1'
+                        : 'bg-yellow-50 border-amber-400 text-red-950 hover:bg-yellow-100'
+                    }">
+                    <span class="text-3xl">${l.emoji}</span>
+                    <span class="font-cute font-bold text-xl">${l.val}</span>
+                    <span class="text-[11px] font-semibold leading-tight text-center">${l.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button onclick="navigateTo('welcome')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">← Back</button>
+              <button onclick="beginChallenge()" ${!state.confidenceRating ? 'disabled' : ''}
+                class="btn-red px-8 py-3.5 rounded-2xl font-cute font-bold text-base ${!state.confidenceRating ? 'opacity-45 cursor-not-allowed' : ''}">
+                🕵️ Enter Case #1 →
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       10. PAGES 4 & 5: THE 10-SCENARIO SCAM DETECTION CHALLENGE + FEEDBACK
+       ----------------------------------------------------------------------- */
+    function renderScenarioIllustration(sc) {
+      const icons = {
+        1: { emoji: "📱", tag: "FAKE .APK SMS", bg: "#FEE2E2" },
+        2: { emoji: "🚨", tag: "SPOOFED POLICE CALL", bg: "#FEF3C7" },
+        3: { emoji: "⌚", tag: "RM300 TELEGRAM BAIT", bg: "#FEF9C3" },
+        4: { emoji: "📈", tag: "ZERO-RISK PROMISE", bg: "#FEE2E2" },
+        5: { emoji: "💬", tag: "NEW NUMBER FRIEND", bg: "#FEF9C3" },
+        6: { emoji: "💼", tag: "UPFRONT FEE TRAP", bg: "#FEF3C7" },
+        7: { emoji: "🔐", tag: "OTP / TAC PHISHING", bg: "#FEE2E2" },
+        8: { emoji: "📦", tag: "RM3.50 PARCEL LINK", bg: "#FEF9C3" },
+        9: { emoji: "🛡️", tag: "OFFICIAL APP CHECK", bg: "#DCFCE7" },
+        10:{ emoji: "💳", tag: "MONEY MULE OFFER", bg: "#FEE2E2" }
+      };
+      const meta = icons[sc.id] || icons[1];
+      return `
+        <div class="rounded-2xl border-2 border-red-950 p-3 flex items-center gap-3" style="background:${meta.bg};">
+          <div class="w-12 h-12 rounded-2xl bg-white border-2 border-red-950 flex items-center justify-center text-2xl shrink-0 shadow-[0_2px_0_#7F1D1D]">
+            ${meta.emoji}
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-mono font-extrabold uppercase text-red-700">${meta.tag}</div>
+            <div class="font-cute font-bold text-red-950 text-sm truncate">${sc.channel} • ${sc.category}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEvidenceMockup(sc) {
+      const e = sc.evidence;
+      if (sc.evidenceType === 'sms') {
+        return `
+          <div class="rounded-2xl bg-slate-900 border-3 border-red-950 p-4 text-white shadow-[0_4px_0_#7F1D1D]">
+            <div class="flex items-center justify-between text-[11px] font-mono text-yellow-300 border-b border-slate-700 pb-2 mb-3">
+              <span>📩 SMS • ${e.sender}</span>
+              <span>${e.time}</span>
+            </div>
+            <div class="bg-slate-800 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm font-mono leading-relaxed text-amber-100 border border-slate-700">
+              ${e.message}
+            </div>
+          </div>
+        `;
+      }
+      if (sc.evidenceType === 'call') {
+        return `
+          <div class="rounded-2xl bg-red-950 border-3 border-red-950 p-4 text-white shadow-[0_4px_0_#7F1D1D]">
+            <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-red-800">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center text-sm animate-pulse">📞</span>
+                <div>
+                  <div class="font-cute font-bold text-yellow-300 text-sm">${e.caller}</div>
+                  <div class="text-[10px] font-mono text-red-200">${e.number}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-red-600 text-[10px] font-mono font-bold text-yellow-200">LIVE CALL</span>
+            </div>
+            <p class="text-xs sm:text-sm italic text-yellow-50 leading-relaxed bg-red-900/70 p-3 rounded-xl border border-red-700">
+              ${e.transcript}
+            </p>
+          </div>
+        `;
+      }
+      if (sc.evidenceType === 'social') {
+        return `
+          <div class="rounded-2xl bg-white border-3 border-red-950 p-4 shadow-[0_4px_0_#7F1D1D]">
+            <div class="flex items-center justify-between text-xs font-mono font-bold text-red-700 pb-2 mb-2.5 border-b-2 border-amber-200">
+              <span>🛍️ ${e.platform}</span>
+              <span>${e.seller}</span>
+            </div>
+            <div class="bg-yellow-50 border-2 border-amber-300 rounded-xl p-3.5 text-xs sm:text-sm font-semibold text-red-950 leading-relaxed">
+              ${e.post}
+            </div>
+          </div>
+        `;
+      }
+      if (sc.evidenceType === 'safe_action') {
+        return `
+          <div class="rounded-2xl bg-emerald-50 border-3 border-emerald-800 p-4 shadow-[0_4px_0_#065F46]">
+            <div class="text-xs font-mono font-extrabold text-emerald-800 uppercase mb-2.5">✅ CUSTOMER ACTION LOG</div>
+            <ol class="space-y-2 text-xs sm:text-sm font-semibold text-emerald-950">
+              <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono">1</span> ${e.action1}</li>
+              <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono">2</span> ${e.action2}</li>
+              <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono">3</span> ${e.action3}</li>
+            </ol>
+          </div>
+        `;
+      }
+      // Default: chat
+      return `
+        <div class="rounded-2xl bg-amber-50 border-3 border-red-950 p-4 shadow-[0_4px_0_#7F1D1D]">
+          <div class="flex items-center justify-between text-xs font-mono font-bold text-red-800 pb-2 mb-2.5 border-b-2 border-amber-300">
+            <span>💬 ${e.app}</span>
+            <span>${e.sender}</span>
+          </div>
+          <div class="bg-white border-2 border-red-900/30 rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm font-semibold text-red-950 leading-relaxed">
+            ${e.message}
+          </div>
+        </div>
+      `;
+    }
+
+    function useFieldInspector() {
+      if (state.fieldToolsLeft <= 0 || state.hintUsedForCurrent || state.hasSubmittedCurrent) return;
+      SoundFX.scan();
+      state.fieldToolsLeft -= 1;
+      state.hintUsedForCurrent = true;
+      saveSession();
+      showMascotPop('Field Inspector scan complete! Check the clue box! 🔍', 'scan');
+      render();
+    }
+
+    function selectAnswerOption(optKey) {
+      if (state.hasSubmittedCurrent) return;
+      SoundFX.click();
+      state.selectedOption = optKey;
+      render();
+    }
+
+    function submitScenarioAnswer() {
+      if (!state.selectedOption || state.hasSubmittedCurrent) return;
+      const sc = SCENARIOS[state.currentScenarioIdx];
+      const isCorrect = state.selectedOption === sc.correct;
+
+      state.hasSubmittedCurrent = true;
+      if (isCorrect) {
+        state.score += 10;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        SoundFX.coin();
+        spawnMiniRinggitPop(4, 'cheer', '🛡️ MONEY SAFE! +10 PTS');
+        showMascotPop(`Awesome job! ${state.streak >= 2 ? `🔥 ${state.streak}-case vigilance streak!` : 'Your Ringgit stays safe!'} 💛`, 'happy');
+      } else {
+        state.streak = 0;
+        const loss = sc.riskRM || 1000;
+        state.walletRM = Math.max(0, state.walletRM - loss);
+        SoundFX.wrong();
+        triggerDamageFlash();
+        spawnMiniRinggitPop(4, 'loss', `💸 LOST RM${loss.toLocaleString()}!`);
+        showMascotPop(`Ouch! Instant transfers leave in milliseconds—check the red flags below!`, 'alert');
+      }
+
+      state.answers.push({
+        scenarioId: sc.id,
+        title: sc.title,
+        category: sc.category,
+        selected: state.selectedOption,
+        correct: sc.correct,
+        isCorrect
+      });
+
+      saveSession();
+      updateHeaderUI();
+      render();
+    }
+
+    function nextScenario() {
+      SoundFX.click();
+      if (state.currentScenarioIdx + 1 < SCENARIOS.length) {
+        state.currentScenarioIdx += 1;
+        state.selectedOption = null;
+        state.hasSubmittedCurrent = false;
+        state.hintUsedForCurrent = false;
+        saveSession();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        state.gameCompleted = true;
+        saveSession();
+        SoundFX.fanfare();
+        spawnMiniRinggitPop(6, 'cheer', '🏆 ALL 10 CASES COMPLETE!');
+        navigateTo('research');
+      }
+    }
+
+    function renderGamePage() {
+      const sc = SCENARIOS[state.currentScenarioIdx];
+      const progressPct = ((state.currentScenarioIdx + (state.hasSubmittedCurrent ? 1 : 0)) / SCENARIOS.length) * 100;
+      const lastAns = state.hasSubmittedCurrent ? state.answers[state.answers.length - 1] : null;
+
+      const options = [
+        { key: 'SCAM', label: 'A. SCAM', sub: 'High risk / fraudulent attempt', icon: '🚨' },
+        { key: 'SAFE', label: 'B. SAFE / LEGITIMATE', sub: 'Safe action or genuine message', icon: '🛡️' },
+        { key: 'NOT_ENOUGH_INFO', label: 'C. NOT ENOUGH INFORMATION', sub: 'Requires independent verification first', icon: '🔍' }
+      ];
+
+      return `
+        <section class="animate-pop-in space-y-5">
+          <!-- Top Game HUD -->
+          <div class="sticker-card-yellow rounded-3xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-red-600 text-yellow-200 font-mono text-xs font-extrabold border-2 border-red-950">
+                  CASE ${sc.id} / ${SCENARIOS.length}
+                </span>
+                ${state.streak >= 2 ? `
+                  <span class="px-2.5 py-1 rounded-full bg-white border-2 border-red-950 text-xs font-cute font-bold text-red-600">
+                    🔥 ${state.streak} Streak!
+                  </span>
+                ` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-xl bg-white border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">
+                  💰 Safe Savings: RM${state.walletRM.toLocaleString()}
+                </span>
+                <button onclick="useFieldInspector()"
+                  ${state.fieldToolsLeft <= 0 || state.hintUsedForCurrent || state.hasSubmittedCurrent ? 'disabled' : ''}
+                  class="px-3 py-1 rounded-xl border-2 border-red-950 text-xs font-cute font-bold transition ${
+                    state.fieldToolsLeft > 0 && !state.hintUsedForCurrent && !state.hasSubmittedCurrent
+                      ? 'bg-red-600 text-yellow-200 hover:bg-red-500 shadow-[0_2px_0_#7F1D1D]'
+                      : 'bg-yellow-100 text-red-900/45 cursor-not-allowed'
+                  }">
+                  🔍 Field Inspector (${state.fieldToolsLeft} left)
+                </button>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-3 bg-white rounded-full border-2 border-red-950 overflow-hidden mt-3">
+              <div class="h-full bg-red-600 transition-all duration-300" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Scenario Card -->
+          <div class="sticker-card rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-cute font-bold text-red-950">${sc.title}</h2>
+                <p class="text-sm text-red-950/85 font-medium mt-1 leading-relaxed">${sc.situation}</p>
+              </div>
+            </div>
+
+            ${renderScenarioIllustration(sc)}
+            ${renderEvidenceMockup(sc)}
+
+            ${state.hintUsedForCurrent ? `
+              <div class="animate-pop-in rounded-2xl bg-yellow-100 border-2 border-red-950 p-3.5 text-xs sm:text-sm font-semibold text-red-950">
+                ${sc.inspectorClue}
+              </div>
+            ` : ''}
+
+            <!-- 3 Clickable Verdict Options -->
+            <div class="space-y-2.5 pt-1">
+              <div class="text-xs font-mono font-extrabold uppercase text-red-800">What is your verdict?</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${options.map(opt => {
+                  const selected = state.selectedOption === opt.key;
+                  let cls = 'bg-yellow-50 border-amber-400 text-red-950 hover:bg-yellow-100';
+                  if (state.hasSubmittedCurrent) {
+                    if (opt.key === sc.correct) cls = 'bg-emerald-100 border-emerald-700 text-emerald-950 shadow-[0_3px_0_#065F46]';
+                    else if (selected) cls = 'bg-red-100 border-red-700 text-red-950';
+                    else cls = 'bg-slate-50 border-slate-300 text-slate-500 opacity-65';
+                  } else if (selected) {
+                    cls = 'bg-red-600 border-red-950 text-yellow-200 shadow-[0_4px_0_#7F1D1D] -translate-y-0.5';
+                  }
+                  return `
+                    <button onclick="selectAnswerOption('${opt.key}')" ${state.hasSubmittedCurrent ? 'disabled' : ''}
+                      class="p-4 rounded-2xl border-3 text-left transition ${cls}">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-xl">${opt.icon}</span>
+                        ${selected && !state.hasSubmittedCurrent ? '<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-yellow-300 text-red-950">SELECTED</span>' : ''}
+                      </div>
+                      <div class="font-cute font-bold text-sm sm:text-base">${opt.label}</div>
+                      <div class="text-[11px] font-medium opacity-85 mt-0.5">${opt.sub}</div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${!state.hasSubmittedCurrent ? `
+              <div class="flex justify-end pt-2">
+                <button onclick="submitScenarioAnswer()" ${!state.selectedOption ? 'disabled' : ''}
+                  class="btn-red px-8 py-3.5 rounded-2xl font-cute font-bold text-base ${!state.selectedOption ? 'opacity-45 cursor-not-allowed' : ''}">
+                  ✅ Submit Verdict
+                </button>
+              </div>
+            ` : `
+              <!-- PAGE 5: INSTANT EDUCATIONAL FEEDBACK -->
+              <div class="animate-pop-in rounded-3xl border-3 p-5 sm:p-6 space-y-4 ${
+                lastAns.isCorrect
+                  ? 'bg-emerald-50 border-emerald-700 shadow-[0_5px_0_#065F46]'
+                  : 'bg-red-50 border-red-700 shadow-[0_5px_0_#991B1B]'
+              }">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="text-3xl">${lastAns.isCorrect ? '🎉' : '💡'}</span>
+                    <div>
+                      <div class="font-cute font-bold text-xl ${lastAns.isCorrect ? 'text-emerald-900' : 'text-red-900'}">
+                        ${lastAns.isCorrect ? 'Spot On! Your Money Is Safe!' : 'Watch Out — Here’s What Happened'}
+                      </div>
+                      <div class="text-xs font-mono font-extrabold uppercase ${lastAns.isCorrect ? 'text-emerald-700' : 'text-red-700'}">
+                        Correct Classification: ${sc.correctLabel}
+                      </div>
+                    </div>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full font-mono text-xs font-extrabold border-2 ${
+                    lastAns.isCorrect ? 'bg-emerald-600 text-white border-emerald-900' : 'bg-red-600 text-yellow-200 border-red-950'
+                  }">
+                    ${lastAns.isCorrect ? '+10 POINTS' : '0 POINTS'}
+                  </span>
+                </div>
+
+                <p class="text-sm font-medium text-slate-900 leading-relaxed">${sc.explanation}</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                  <div class="bg-white rounded-2xl p-3.5 border-2 border-red-900/20">
+                    <div class="font-mono text-[11px] font-extrabold uppercase text-red-700 mb-1.5">🚩 Warning Signs</div>
+                    <ul class="list-disc pl-4 space-y-1 font-medium text-red-950">
+                      ${sc.warningSigns.map(w => `<li>${w}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="bg-white rounded-2xl p-3.5 border-2 border-emerald-700/25 flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="font-mono text-[11px] font-extrabold uppercase text-emerald-700 mb-1">🛡️ Recommended Action</div>
+                      <p class="font-semibold text-emerald-950 leading-relaxed">${sc.recommendedAction}</p>
+                    </div>
+                    <div class="text-[11px] bg-yellow-100 border border-amber-400 rounded-xl p-2 text-red-950 font-semibold">
+                      🔎 <strong>Research Link:</strong> ${sc.caseLink}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                  <button onclick="nextScenario()" class="btn-red px-7 py-3 rounded-2xl font-cute font-bold text-base">
+                    ${state.currentScenarioIdx + 1 < SCENARIOS.length ? `Next Case (#${state.currentScenarioIdx + 2}) →` : '🔎 Reveal Research Findings →'}
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       11. PAGE 6: THE RESEARCH REVEAL (VICTIMS, BANK, PDRM)
+       ----------------------------------------------------------------------- */
+    function setResearchTab(tab) {
+      SoundFX.click();
+      state.activeResearchTab = tab;
+      render();
+    }
+
+    function renderResearchRevealPage() {
+      const tabs = [
+        { id: 'victims', label: '😢 Victims (3 Cases)' },
+        { id: 'bank',    label: '🏦 Bank Perspective' },
+        { id: 'police',  label: '🚔 PDRM Perspective' }
+      ];
+
+      let content = '';
+      if (state.activeResearchTab === 'victims') {
+        content = `
+          <div class="space-y-4 animate-pop-in">
+            <div class="rounded-2xl bg-red-600 border-3 border-red-950 p-5 text-white">
+              <div class="text-xs font-mono font-extrabold text-yellow-300 uppercase">SECTION A • THE VICTIMS' PERSPECTIVE</div>
+              <h3 class="text-2xl font-cute font-bold mt-1">Behind Every Scam Is a Human Story.</h3>
+              <p class="text-xs sm:text-sm text-yellow-50 mt-1">
+                Based on <strong>3 verified Malaysian victim interviews</strong> from our <em>Jejak Wang Lesap</em> investigation.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="sticker-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 border border-red-950 text-[10px] font-mono font-extrabold">CASE 1 • LOAN SCAM</span>
+                  <h4 class="font-cute font-bold text-lg text-red-950 mt-2">Siti Nur Aisyah Sokri, 31</h4>
+                  <p class="text-xs text-red-950/85 font-medium mt-1.5 leading-relaxed">
+                    Ran an online children's clothing business facing bank, supplier, and PayLater arrears. Met an agency officer, handed over her SSM &amp; bank statements, and paid <strong>RM2,100</strong> in staggered fees for a promised RM90,000 loan.
+                  </p>
+                  <blockquote class="mt-3 p-3 rounded-xl bg-yellow-50 border-l-4 border-red-600 text-xs italic text-red-950">
+                    “At that time I was looking for a loan for my business... the officer actually came to meet me and took my details, my SSM, and my bank statements.”
+                  </blockquote>
+                </div>
+                <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] font-bold text-emerald-800">
+                  Outcome: Rare full RM2,100 refund after confronting scammer (while child was warded); still reported to bank.
+                </div>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-yellow-300 border border-red-950 text-[10px] font-mono font-extrabold">CASE 2 • TELEGRAM SCAM</span>
+                  <h4 class="font-cute font-bold text-lg text-red-950 mt-2">Mohammad Noor Rabbani, 29</h4>
+                  <p class="text-xs text-red-950/85 font-medium mt-1.5 leading-relaxed">
+                    Started from a secondhand Apple Watch ad (RM300) on Facebook Marketplace, moved to a Telegram channel packed with fake buyer reviews, and lost <strong>RM1,700</strong> across repeat payments.
+                  </p>
+                  <p class="text-xs text-red-950/80 font-medium mt-2">
+                    Realised it was a scam about 30 minutes later and lodged a police report the next day.
+                  </p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] font-bold text-amber-900">
+                  Outcome: Waited roughly 1 full year to recover RM1,700 after the account owner was traced.
+                </div>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-red-600 text-yellow-200 border border-red-950 text-[10px] font-mono font-extrabold">CASE 3 • RESELL SCAM</span>
+                  <h4 class="font-cute font-bold text-lg text-red-950 mt-2">Encik Harith (Streetwear)</h4>
+                  <p class="text-xs text-red-950/85 font-medium mt-1.5 leading-relaxed">
+                    Ordered <strong>RM8,000–RM10,000</strong> worth of Supreme/Carhartt restock items—only to receive a single Uniqlo flannel shirt. Monthly losses ranged from RM5,000–RM6,000 up to RM10,000 across sellers.
+                  </p>
+                  <p class="text-xs text-red-950/80 font-medium mt-2">
+                    Felt sad and frustrated at first before viewing recurring losses as part of resell business risk.
+                  </p>
+                </div>
+                <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] font-bold text-red-700">
+                  Outcome: No refund — Maybank could not freeze/reverse an instant QR transfer unlike a cheque.
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.activeResearchTab === 'bank') {
+        content = `
+          <div class="space-y-4 animate-pop-in">
+            <div class="rounded-2xl bg-yellow-300 border-3 border-red-950 p-5 text-red-950">
+              <div class="text-xs font-mono font-extrabold text-red-700 uppercase">SECTION B • THE BANK'S PERSPECTIVE</div>
+              <h3 class="text-2xl font-cute font-bold mt-1">Inside the Banking System: How Are Customers Protected?</h3>
+              <p class="text-xs sm:text-sm font-medium mt-1">
+                Verified insights from our interviewed <strong>Bank Fraud Representative</strong> and Encik Harith's Maybank reporting experience.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="sticker-card rounded-3xl p-5 space-y-2">
+                <div class="font-cute font-bold text-lg text-red-950">⚡ Millisecond Transfers</div>
+                <blockquote class="p-3 rounded-xl bg-red-50 border-l-4 border-red-600 text-xs sm:text-sm italic font-semibold text-red-950">
+                  “It’s not even by second, I say by millisecond. Fund is just actually out.”
+                </blockquote>
+                <p class="text-xs text-red-950/85 font-medium">
+                  Unlike cheques, instant QR and real-time transfers settle immediately. Banking apps offer a <strong>Kill Switch</strong> and coordinate with <strong>NSRC 997</strong>, but funds move fast.
+                </p>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5 space-y-2">
+                <div class="font-cute font-bold text-lg text-red-950">📉 Refund Probability</div>
+                <blockquote class="p-3 rounded-xl bg-yellow-50 border-l-4 border-amber-500 text-xs sm:text-sm italic font-semibold text-red-950">
+                  “Very, very unlikely. If 10, maybe one or two, that’s all.”
+                </blockquote>
+                <p class="text-xs text-red-950/85 font-medium">
+                  Immediate withdrawals, mule-account layering, and commingled balances across multiple victims make full refunds rare.
+                </p>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5 space-y-2">
+                <div class="font-cute font-bold text-lg text-red-950">🦠 Silent Trojan APKs &amp; Mule Blacklists</div>
+                <p class="text-xs text-red-950/85 font-medium leading-relaxed">
+                  <strong>Trojan APKs:</strong> “When you click open, you won't see anything... It will sit quietly in your phone.”<br/>
+                  <strong>Mule Accounts:</strong> “Once your name is already in that fraud portal... you already have a negative record.”
+                </p>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5 space-y-2">
+                <div class="font-cute font-bold text-lg text-red-950">🛡️ Pre-Scam Prevention First</div>
+                <blockquote class="p-3 rounded-xl bg-emerald-50 border-l-4 border-emerald-600 text-xs sm:text-sm italic font-semibold text-emerald-950">
+                  “Our aim is not post... we try to do pre, that means before the scam. Without them clicking the link, the scammer will not be successful.”
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="space-y-4 animate-pop-in">
+            <div class="rounded-2xl bg-red-950 border-3 border-red-950 p-5 text-yellow-200">
+              <div class="text-xs font-mono font-extrabold text-yellow-400 uppercase">SECTION C • THE POLICE PERSPECTIVE (PDRM)</div>
+              <h3 class="text-2xl font-cute font-bold mt-1 text-white">Fighting Scams: The Law Enforcement Perspective.</h3>
+              <p class="text-xs sm:text-sm text-yellow-100/90 mt-1">
+                Verified findings from our <strong>PDRM Commercial Crime Officer</strong> interview.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="sticker-card rounded-3xl p-5">
+                <div class="text-2xl mb-1">📊</div>
+                <div class="font-cute font-bold text-lg text-red-950">Under 10% Recovered</div>
+                <p class="text-xs text-red-950/85 font-medium mt-1 leading-relaxed">
+                  Out of <strong>RM72 million</strong> in reported scam losses in Selangor this year, fewer than 10% were recovered due to immediate withdrawals, shared mule balances, and court/SOP timelines.
+                </p>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5">
+                <div class="text-2xl mb-1">👮</div>
+                <div class="font-cute font-bold text-lg text-red-950">Heavy Daily Caseload</div>
+                <p class="text-xs text-red-950/85 font-medium mt-1 leading-relaxed">
+                  Commercial Crime handles roughly <strong>~30 reports per day</strong> with about <strong>~20 investigating officers</strong> on a 24-hour shift, referring social media &amp; Facebook ad cases to <strong>MCMC</strong>.
+                </p>
+              </div>
+
+              <div class="sticker-card rounded-3xl p-5">
+                <div class="text-2xl mb-1">🔎</div>
+                <div class="font-cute font-bold text-lg text-red-950">CCIS Tracing &amp; Limits</div>
+                <p class="text-xs text-red-950/85 font-medium mt-1 leading-relaxed">
+                  Cases are submitted through <strong>CCIS for Bukit Aman monitoring</strong> to freeze remaining funds. E-wallet transfers leave receipts, while <strong>crypto wallets</strong> are much harder to trace.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">JEJAK WANG LESAP • RESEARCH REVEAL</span>
+                <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">What Our Research Discovered 🔎</h2>
+              </div>
+              ${state.gameCompleted ? `
+                <button onclick="navigateTo('report')" class="btn-red px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-cute font-bold">
+                  🏆 View My Score Report →
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6">
+              ${tabs.map(t => {
+                const active = state.activeResearchTab === t.id;
+                return `
+                  <button onclick="setResearchTab('${t.id}')"
+                    class="p-3.5 rounded-2xl border-3 font-cute font-bold text-sm sm:text-base transition ${
+                      active
+                        ? 'bg-red-600 border-red-950 text-yellow-200 shadow-[0_4px_0_#7F1D1D]'
+                        : 'bg-yellow-50 border-amber-400 text-red-950 hover:bg-yellow-100'
+                    }">
+                    ${t.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${content}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="navigateTo('perspectives')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">⚖️ Compare All 3 Perspectives →</button>
+            ${state.gameCompleted
+              ? `<button onclick="navigateTo('report')" class="btn-red px-6 py-3 rounded-2xl text-sm font-cute font-bold">🏆 Go to My Awareness Report →</button>`
+              : `<button onclick="startNewOrContinue()" class="btn-red px-6 py-3 rounded-2xl text-sm font-cute font-bold">🚀 Play the 10-Case Challenge!</button>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       12. PAGE 7: THREE PERSPECTIVES COMPARISON MATRIX
+       ----------------------------------------------------------------------- */
+    function setComparisonTheme(id) {
+      SoundFX.click();
+      state.activeComparisonTheme = id;
+      render();
+    }
+
+    function renderPerspectivesPage() {
+      const theme = PERSPECTIVE_THEMES.find(t => t.id === state.activeComparisonTheme) || PERSPECTIVE_THEMES[0];
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">COMPARATIVE ANALYSIS</span>
+            <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">Three Perspectives. One Problem. ⚖️</h2>
+            <p class="text-sm text-red-950/80 font-medium mt-1">
+              Click any theme below to compare verified findings across <strong>Scam Victims</strong>, <strong>Bank Representatives</strong>, and <strong>PDRM</strong>.
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-5">
+              ${PERSPECTIVE_THEMES.map(t => {
+                const active = t.id === theme.id;
+                return `
+                  <button onclick="setComparisonTheme('${t.id}')"
+                    class="px-3.5 py-2 rounded-2xl border-2 text-xs font-cute font-bold transition ${
+                      active
+                        ? 'bg-red-600 text-yellow-200 border-red-950 shadow-[0_3px_0_#7F1D1D]'
+                        : 'bg-yellow-50 text-red-950 border-amber-400 hover:bg-yellow-100'
+                    }">
+                    ${t.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 animate-pop-in">
+            <div class="sticker-card rounded-3xl p-5">
+              <div class="text-xs font-mono font-extrabold text-red-600 uppercase mb-1.5">😢 Scam Victims</div>
+              <p class="text-sm font-medium text-red-950 leading-relaxed">${theme.victim}</p>
+            </div>
+            <div class="sticker-card-yellow rounded-3xl p-5">
+              <div class="text-xs font-mono font-extrabold text-red-800 uppercase mb-1.5">🏦 Bank Representative</div>
+              <p class="text-sm font-medium text-red-950 leading-relaxed">${theme.bank}</p>
+            </div>
+            <div class="sticker-card rounded-3xl p-5">
+              <div class="text-xs font-mono font-extrabold text-amber-900 uppercase mb-1.5">🚔 PDRM Commercial Crime</div>
+              <p class="text-sm font-medium text-red-950 leading-relaxed">${theme.police}</p>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-red-600 border-3 border-red-950 p-5 text-white shadow-[0_5px_0_#7F1D1D]">
+            <div class="text-xs font-mono font-extrabold text-yellow-300 uppercase">💡 Cross-Perspective Synthesis</div>
+            <p class="font-cute font-bold text-base sm:text-lg mt-1">${theme.synthesis}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('research')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">← Back to Research</button>
+            <button onclick="navigateTo(${state.gameCompleted ? "'report'" : "'takeaways'"})" class="btn-red px-6 py-3 rounded-2xl text-sm font-cute font-bold">
+              ${state.gameCompleted ? '🏆 View Final Score Report →' : '💡 What Have We Learned? →'}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       13. PAGE 8: FINAL SCORE & AWARENESS REPORT
+       ----------------------------------------------------------------------- */
+    function renderReportPage() {
+      const total = SCENARIOS.length;
+      const correctCount = state.answers.filter(a => a.isCorrect).length;
+      const wrongCount = state.answers.length - correctCount;
+      const pct = Math.round((state.score / 100) * 100);
+
+      let badge = "HIGHER VIGILANCE NEEDED";
+      let badgeDesc = "Scammers use clever emotional triggers. Reviewing the warning signs and trying the 0.01s Lab will help sharpen your instincts!";
+      let badgeEmoji = "🛡️";
+      if (state.score >= 90) {
+        badge = "SCAM DETECTOR";
+        badgeDesc = "Outstanding! You spotted nearly every trap—remember that even vigilant users stay safe by verifying independently every time.";
+        badgeEmoji = "🏆";
+      } else if (state.score >= 70) {
+        badge = "SCAM AWARE";
+        badgeDesc = "Strong awareness! Review the few tricky cases you missed so scammers can't catch you off-guard during busy moments.";
+        badgeEmoji = "🌟";
+      } else if (state.score >= 50) {
+        badge = "NEEDS MORE AWARENESS";
+        badgeDesc = "You caught several scams, but a few realistic traps slipped through. Always pause and verify before tapping Transfer!";
+        badgeEmoji = "🔍";
+      }
+
+      const conf = state.confidenceRating || 3;
+      const strengths = state.answers.filter(a => a.isCorrect).map(a => a.category);
+      const weaknesses = state.answers.filter(a => !a.isCorrect).map(a => a.title);
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8 text-center">
+            <div class="text-5xl mb-2">${badgeEmoji}</div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-red-600 text-yellow-200 border-2 border-red-950 font-mono text-xs font-extrabold">
+              AWARENESS LEVEL: ${badge}
+            </span>
+            <h2 class="text-4xl sm:text-5xl font-cute font-bold text-red-950 mt-3">${state.score} / 100 Points</h2>
+            <p class="text-sm text-red-950/80 font-medium max-w-xl mx-auto mt-2">${badgeDesc}</p>
+
+            <!-- Key Stats -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 text-left">
+              <div class="rounded-2xl bg-yellow-100 border-2 border-red-950 p-3.5">
+                <div class="text-[10px] font-mono font-extrabold text-red-800 uppercase">Accuracy</div>
+                <div class="font-cute font-bold text-2xl text-red-950">${pct}%</div>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-700 p-3.5">
+                <div class="text-[10px] font-mono font-extrabold text-emerald-800 uppercase">Correct / Wrong</div>
+                <div class="font-cute font-bold text-2xl text-emerald-900">${correctCount} / ${wrongCount}</div>
+              </div>
+              <div class="rounded-2xl bg-amber-50 border-2 border-amber-500 p-3.5">
+                <div class="text-[10px] font-mono font-extrabold text-amber-900 uppercase">Savings Protected</div>
+                <div class="font-cute font-bold text-2xl text-red-950">RM${state.walletRM.toLocaleString()}</div>
+              </div>
+              <div class="rounded-2xl bg-red-50 border-2 border-red-400 p-3.5">
+                <div class="text-[10px] font-mono font-extrabold text-red-700 uppercase">Best Streak</div>
+                <div class="font-cute font-bold text-2xl text-red-950">🔥 ${state.maxStreak}</div>
+              </div>
+            </div>
+
+            <!-- Confidence vs Performance Comparison -->
+            <div class="mt-6 rounded-2xl bg-yellow-200 border-3 border-red-950 p-4 text-left">
+              <div class="text-xs font-mono font-extrabold uppercase text-red-800">🎯 Pre-Game Confidence vs. Actual Performance</div>
+              <p class="font-cute font-bold text-base sm:text-lg text-red-950 mt-1">
+                You rated your confidence as <span class="text-red-600">${conf}/5</span>, and your actual score was <span class="text-red-600">${state.score}/100</span>.
+              </p>
+              <p class="text-xs text-red-950/80 font-medium mt-1">
+                Confidence and real-world scam detection are not always the same—and even a high score never guarantees immunity when you are rushed or stressed. Always verify independently!
+              </p>
+            </div>
+
+            <!-- Strengths & Improvement Areas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5 text-left">
+              <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-600 p-4">
+                <div class="text-xs font-mono font-extrabold text-emerald-800 uppercase mb-2">✅ Where You Performed Well</div>
+                ${strengths.length ? `<ul class="list-disc pl-4 text-xs font-semibold text-emerald-950 space-y-1">${strengths.slice(0, 5).map(s => `<li>${s}</li>`).join('')}</ul>` : '<p class="text-xs text-emerald-900">Keep practicing—try replaying to build your streak!</p>'}
+              </div>
+              <div class="rounded-2xl bg-red-50 border-2 border-red-400 p-4">
+                <div class="text-xs font-mono font-extrabold text-red-800 uppercase mb-2">🔍 Areas to Watch Closely</div>
+                ${weaknesses.length ? `<ul class="list-disc pl-4 text-xs font-semibold text-red-950 space-y-1">${weaknesses.map(w => `<li>${w}</li>`).join('')}</ul>` : '<p class="text-xs text-emerald-900 font-semibold">Zero missed cases! Stay humble and keep verifying every transfer.</p>'}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
+              <button onclick="resetGame()" class="btn-yellow px-6 py-3 rounded-2xl text-sm font-cute font-bold">🔁 Play Again</button>
+              <button onclick="navigateTo('takeaways')" class="btn-red px-7 py-3.5 rounded-2xl text-base font-cute font-bold">💡 Beyond the Game: Key Takeaways →</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       14. PAGE 9: WHAT HAVE WE LEARNED?
+       ----------------------------------------------------------------------- */
+    function renderTakeawaysPage() {
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-950 text-xs font-mono font-extrabold text-red-950">FINAL CONCLUSION</span>
+            <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">Beyond the Game: What Does Our Research Tell Us? 💡</h2>
+            <p class="text-sm text-red-950/80 font-medium mt-1">
+              Key verified conclusions from our Malaysian online scam research (<em>Jejak Wang Lesap</em>).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+              <div class="rounded-2xl bg-yellow-50 border-2 border-red-950 p-4">
+                <div class="font-cute font-bold text-lg text-red-950">1. Millisecond Speed Beats Refunds</div>
+                <p class="text-xs sm:text-sm text-red-950/85 font-medium mt-1">
+                  Instant QR and real-time transfers leave by the millisecond and are layered across mule accounts. Under 10% of RM72 million in Selangor losses were recovered.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-yellow-50 border-2 border-red-950 p-4">
+                <div class="font-cute font-bold text-lg text-red-950">2. Prevention Is Your Best Protection</div>
+                <p class="text-xs sm:text-sm text-red-950/85 font-medium mt-1">
+                  Check seller accounts on <strong>Semak Mule</strong>, never download unknown <code>.APK</code> files, never share OTP/TAC codes, and stay on buyer-protected platforms.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-yellow-50 border-2 border-red-950 p-4">
+                <div class="font-cute font-bold text-lg text-red-950">3. Never Lend Your Bank Account</div>
+                <p class="text-xs sm:text-sm text-red-950/85 font-medium mt-1">
+                  Money mule accounts face criminal investigation, frozen balances, and negative banking fraud-portal records.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-yellow-50 border-2 border-red-950 p-4">
+                <div class="font-cute font-bold text-lg text-red-950">4. Don't Stay Silent — Act Fast!</div>
+                <p class="text-xs sm:text-sm text-red-950/85 font-medium mt-1">
+                  A refund is never guaranteed once money moves, but fast action gives authorities the best shot at freezing leftover funds and stopping the next victim.
+                </p>
+              </div>
+            </div>
+
+            <!-- Emergency Action Card -->
+            <div class="mt-6 rounded-3xl bg-red-600 border-3 border-red-950 p-6 text-white shadow-[0_5px_0_#7F1D1D] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <div class="text-xs font-mono font-extrabold text-yellow-300 uppercase">🚨 MALAYSIAN SCAM EMERGENCY CHECKLIST</div>
+                <h3 class="text-2xl font-cute font-bold mt-1">1. Banking Kill Switch • 2. Call NSRC 997 • 3. PDRM Report</h3>
+                <p class="text-xs sm:text-sm text-yellow-100 mt-1">Check suspicious accounts anytime via PDRM’s official <strong>Semak Mule</strong> portal before transferring.</p>
+              </div>
+              <div class="px-5 py-3 rounded-2xl bg-yellow-300 border-3 border-red-950 text-red-950 font-cute font-bold text-2xl shrink-0">
+                📞 997
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('welcome')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">🏠 Back to Home</button>
+            <button onclick="resetGame()" class="btn-red px-6 py-3 rounded-2xl text-sm font-cute font-bold">🔁 Replay Challenge</button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       15. EXTRA PAGE A: INTERACTIVE SCAM COMIC STRIP (WITH MINI-QUIZ)
+       ----------------------------------------------------------------------- */
+    function setComicEpisode(epIdx) {
+      SoundFX.coin();
+      state.activeComicEp = epIdx;
+      spawnMiniRinggitPop(2, 'cheer');
+      render();
+    }
+
+    function answerComicQuiz(epIdx, optIdx) {
+      const quiz = COMIC_QUIZZES[epIdx];
+      const isCorrect = quiz.options[optIdx].correct;
+      state.comicQuizAnswered[epIdx] = { optIdx, isCorrect };
+      if (isCorrect) {
+        SoundFX.coin();
+        spawnMiniRinggitPop(4, 'cheer', '✅ COMIC BONUS!');
+        showMascotPop('Awesome comic detective work! 🪙✨', 'happy');
+      } else {
+        SoundFX.wrong();
+        showMascotPop('Close! Check the comic panels again for the clue! 🔍', 'alert');
+      }
+      render();
+    }
+
+    function renderComicPage() {
+      const ep = COMIC_EPISODES[state.activeComicEp] || COMIC_EPISODES[0];
+      const quiz = COMIC_QUIZZES[state.activeComicEp];
+      const quizAns = state.comicQuizAnswered[state.activeComicEp];
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-900 text-xs font-mono font-bold text-red-950">COMIC CORNER • 3 EPISODES</span>
+                <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">Scam Comic Strip 💬</h2>
+                <p class="text-sm text-red-950/80 font-medium mt-1">
+                  Quick cartoon stories showing how Malaysian online scams work—and why refunds are so hard!
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="navigateTo('lab')" class="btn-red px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-cute font-bold">
+                  ⚡ Try 0.01s Lab
+                </button>
+                <button onclick="navigateTo('dataset')" class="btn-yellow px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-cute font-bold">
+                  📊 View Dataset →
+                </button>
+              </div>
+            </div>
+
+            <!-- Episode Selector Pills -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-6">
+              ${COMIC_EPISODES.map((item, idx) => {
+                const active = idx === state.activeComicEp;
+                const solved = state.comicQuizAnswered[idx]?.isCorrect;
+                return `
+                  <button onclick="setComicEpisode(${idx})"
+                    class="p-3.5 rounded-2xl border-3 text-left transition ${
+                      active
+                        ? 'bg-red-600 border-red-950 text-yellow-200 shadow-[0_4px_0_#7F1D1D]'
+                        : 'bg-yellow-100 border-amber-400 text-red-950 hover:bg-yellow-200'
+                    }">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[10px] font-mono font-extrabold uppercase opacity-90">${item.badge}</span>
+                      ${solved ? '<span class="text-xs">✅</span>' : ''}
+                    </div>
+                    <div class="font-cute font-bold text-sm sm:text-base mt-0.5">${item.title}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Active Comic Episode Strip -->
+          <div class="sticker-card-yellow rounded-3xl p-5 sm:p-7 animate-pop-in">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b-2 border-amber-400">
+              <div>
+                <span class="text-xs font-mono font-extrabold text-red-700">${ep.badge}</span>
+                <h3 class="text-2xl font-cute font-bold text-red-950">${ep.title}</h3>
+                <p class="text-xs sm:text-sm text-red-900/80 font-medium">${ep.subtitle}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white border-2 border-red-900 text-xs font-cute font-bold text-red-950">3-Panel Story</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${ep.panels.map(panel => `
+                <div class="bg-white border-3 border-red-950 rounded-3xl p-4 shadow-[0_5px_0_#7F1D1D] flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="text-[10px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-yellow-300 border border-red-950 text-red-950">${panel.caption}</span>
+                      <span class="text-xs font-cute font-bold text-red-600">${panel.sfx}</span>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-red-950 overflow-hidden mb-3" style="background:${panel.bg};">
+                      <svg viewBox="0 0 200 112" class="w-full h-36" xmlns="http://www.w3.org/2000/svg">
+                        ${panel.art}
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="relative bg-amber-50 border-2 border-red-900 rounded-2xl p-3">
+                    <div class="text-[10px] font-mono font-extrabold uppercase text-red-700 mb-0.5">${panel.speaker} says:</div>
+                    <p class="text-xs sm:text-sm font-semibold text-red-950 leading-snug">“${panel.bubble}”</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Interactive Comic Mini-Quiz -->
+            <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-white border-3 border-red-950 shadow-[0_4px_0_#7F1D1D]">
+              <div class="text-[11px] font-mono font-extrabold uppercase text-red-600 mb-1">🎯 Bonus Comic Check</div>
+              <div class="font-cute font-bold text-red-950 text-sm sm:text-base mb-3">${quiz.q}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${quiz.options.map((opt, oIdx) => {
+                  let cls = 'bg-yellow-50 border-amber-400 text-red-950 hover:bg-yellow-100';
+                  if (quizAns && quizAns.optIdx === oIdx) {
+                    cls = opt.correct
+                      ? 'bg-emerald-100 border-emerald-700 text-emerald-950'
+                      : 'bg-red-100 border-red-700 text-red-950';
+                  }
+                  return `
+                    <button onclick="answerComicQuiz(${state.activeComicEp}, ${oIdx})"
+                      class="p-3 rounded-xl border-2 text-left text-xs sm:text-sm font-semibold transition ${cls}">
+                      ${opt.text}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${quizAns ? `
+                <div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-semibold ${quizAns.isCorrect ? 'bg-emerald-50 text-emerald-900 border border-emerald-400' : 'bg-red-50 text-red-900 border border-red-300'}">
+                  ${quizAns.isCorrect ? '✅ ' : '💡 '} ${quiz.feedback}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Episode Takeaway Strip -->
+            <div class="mt-4 p-4 rounded-2xl bg-red-600 border-3 border-red-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm font-semibold leading-relaxed">
+                <span class="font-mono text-yellow-300 font-extrabold uppercase block text-[11px]">💡 Comic Moral</span>
+                ${ep.lesson}
+              </div>
+              <button onclick="setComicEpisode(${(state.activeComicEp + 1) % COMIC_EPISODES.length})"
+                class="btn-yellow shrink-0 px-4 py-2 rounded-xl text-xs font-cute font-bold">
+                Next Episode →
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button onclick="navigateTo('welcome')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">← Back Home</button>
+            <button onclick="startNewOrContinue()" class="btn-red px-7 py-3.5 rounded-2xl font-cute font-bold text-base">🚀 Play the Scam Challenge!</button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       16. EXTRA PAGE B: READABLE SCAM RESEARCH DATASET (CHARTS, SEARCH & COPY)
+       ----------------------------------------------------------------------- */
+    function setDatasetFilter(cat) {
+      SoundFX.click();
+      state.datasetFilter = cat;
+      render();
+    }
+
+    function setDatasetSearch(val) {
+      state.datasetSearch = val;
+      const listEl = document.getElementById('dataset-records-list');
+      if (listEl) listEl.innerHTML = renderDatasetRowsHTML();
+    }
+
+    function copyDatasetSummary() {
+      const summaryText = [
+        "MONEY SCAM - DO YOU GET YOUR MONEY BACK? (JEJAK WANG LESAP DATASET)",
+        "Key Metric: RM72,000,000 reported loss in Selangor (this year) | Under 10% recovered",
+        "PDRM Load: ~30 reports/day handled by ~20 officers on 24-hour shift",
+        "",
+        ...RESEARCH_DATASET.map(r => `[${r.id} | ${r.category}] ${r.title} — Channel: ${r.channel} | Loss/Scale: ${r.loss} | Refund: ${r.refundStatus}`)
+      ].join('\n');
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        state.datasetCopied = true;
+        SoundFX.coin();
+        showMascotPop('Dataset summary copied to your clipboard! 📋✨', 'happy');
+        render();
+        setTimeout(() => { state.datasetCopied = false; if (state.currentPage === 'dataset') render(); }, 2500);
+      } catch (e) {
+        showMascotPop('Could not copy automatically—try highlighting the cards!', 'alert');
+      }
+    }
+
+    function renderDatasetRowsHTML() {
+      const q = (state.datasetSearch || '').trim().toLowerCase();
+      const rows = RESEARCH_DATASET.filter(r => {
+        const matchCat = state.datasetFilter === 'ALL' || r.category === state.datasetFilter;
+        const matchQuery = !q || (
+          r.id.toLowerCase().includes(q) ||
+          r.title.toLowerCase().includes(q) ||
+          r.channel.toLowerCase().includes(q) ||
+          r.loss.toLowerCase().includes(q) ||
+          r.refundStatus.toLowerCase().includes(q) ||
+          r.keyFactor.toLowerCase().includes(q)
+        );
+        return matchCat && matchQuery;
+      });
+
+      if (!rows.length) {
+        return `
+          <div class="sticker-card rounded-3xl p-8 text-center">
+            <div class="text-3xl mb-2">🔍</div>
+            <div class="font-cute font-bold text-red-950 text-lg">No matching records found</div>
+            <p class="text-xs sm:text-sm text-red-900/75 mt-1">Try searching for "Telegram", "Maybank", "RM72", "Mule", or clear your search filter.</p>
+          </div>
+        `;
+      }
+
+      return rows.map(row => {
+        const badgeStyle = row.category === 'VICTIM'
+          ? 'bg-red-600 text-yellow-200'
+          : row.category === 'BANK'
+            ? 'bg-yellow-300 text-red-950'
+            : 'bg-amber-900 text-yellow-200';
+        return `
+          <div class="sticker-card rounded-3xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-amber-200">
+              <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] font-extrabold px-2.5 py-1 rounded-xl border-2 border-red-950 ${badgeStyle}">${row.id} • ${row.category}</span>
+                <h3 class="font-cute font-bold text-red-950 text-base sm:text-lg">${row.title}</h3>
+              </div>
+              <span class="text-xs font-mono font-bold text-amber-900 bg-yellow-100 px-3 py-1 rounded-full border border-amber-400">${row.channel}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="bg-red-50 rounded-2xl p-3 border border-red-200">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-red-700 mb-0.5">Loss / Scale</div>
+                <div class="font-semibold text-red-950">${row.loss}</div>
+              </div>
+              <div class="bg-yellow-50 rounded-2xl p-3 border border-amber-300">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-amber-900 mb-0.5">Refund / Recovery Status</div>
+                <div class="font-semibold text-red-950">${row.refundStatus}</div>
+              </div>
+              <div class="bg-white rounded-2xl p-3 border border-red-900/20">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-red-800 mb-0.5">Key Research Insight</div>
+                <div class="font-medium text-red-950/90">${row.keyFactor}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDatasetPage() {
+      const filters = [
+        { id: 'ALL', label: '📁 All Records (7)' },
+        { id: 'VICTIM', label: '😢 Victim Cases (3)' },
+        { id: 'BANK', label: '🏦 Banking Insights (2)' },
+        { id: 'POLICE', label: '🚔 PDRM Data (2)' }
+      ];
+      const safeSearch = (state.datasetSearch || '').replace(/"/g, '&quot;');
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-yellow-300 border-2 border-red-900 text-xs font-mono font-bold text-red-950">OPEN RESEARCH DATASET</span>
+                <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">Malaysian Scam Dataset 📊</h2>
+                <p class="text-sm text-red-950/80 font-medium mt-1 max-w-2xl">
+                  A structured, searchable dataset compiled from our <strong>Jejak Wang Lesap</strong> interviews with scam victims, a Bank Fraud Representative, and PDRM Commercial Crime officers.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="copyDatasetSummary()" class="btn-yellow px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-cute font-bold">
+                  ${state.datasetCopied ? '✅ Copied!' : '📋 Copy Summary'}
+                </button>
+                <button onclick="navigateTo('lab')" class="btn-red px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-cute font-bold">
+                  ⚡ 0.01s Freeze Lab
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Quick-Glance Metrics -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
+              <div class="rounded-2xl bg-red-50 border-2 border-red-400 p-4">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-red-700">Selangor Reported Loss</div>
+                <div class="text-2xl font-cute font-bold text-red-950 mt-1">RM72M</div>
+                <div class="text-[11px] text-red-900/75 font-medium mt-0.5">Reported this year</div>
+              </div>
+              <div class="rounded-2xl bg-yellow-100 border-2 border-amber-500 p-4">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-amber-900">Money Recovered</div>
+                <div class="text-2xl font-cute font-bold text-red-600 mt-1">&lt; 10%</div>
+                <div class="w-full h-2.5 bg-white rounded-full mt-1.5 overflow-hidden border border-red-900/20">
+                  <div class="h-full bg-red-600 rounded-full" style="width:9%"></div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-amber-50 border-2 border-red-900/30 p-4">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-red-900">PDRM Daily Load</div>
+                <div class="text-2xl font-cute font-bold text-red-950 mt-1">~30 / day</div>
+                <div class="text-[11px] text-red-900/75 font-medium mt-0.5">~20 officers on 24h shift</div>
+              </div>
+              <div class="rounded-2xl bg-yellow-200 border-2 border-red-900 p-4">
+                <div class="text-[10px] font-mono font-extrabold uppercase text-red-900">Transfer Speed</div>
+                <div class="text-2xl font-cute font-bold text-red-950 mt-1">Milliseconds</div>
+                <div class="text-[11px] text-red-900/80 font-medium mt-0.5">QR &amp; instant transfers</div>
+              </div>
+            </div>
+
+            <!-- Visual Data Charts -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-amber-50 border-2 border-red-900/30 p-4">
+                <div class="text-xs font-mono font-extrabold uppercase text-red-800 mb-3">📊 Case Study Loss Comparison (RM)</div>
+                <div class="space-y-3 text-xs">
+                  <div>
+                    <div class="flex justify-between font-bold text-red-950 mb-1">
+                      <span>Encik Harith (Streetwear Restock)</span>
+                      <span class="font-mono text-red-600">RM10,000 • No Refund</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white rounded-full border border-red-900/20 overflow-hidden">
+                      <div class="h-full bg-red-600 rounded-full" style="width:100%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold text-red-950 mb-1">
+                      <span>Siti Nur Aisyah (Business Loan Fees)</span>
+                      <span class="font-mono text-emerald-700">RM2,100 • Rare Refund</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white rounded-full border border-red-900/20 overflow-hidden">
+                      <div class="h-full bg-amber-400 rounded-full" style="width:21%"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between font-bold text-red-950 mb-1">
+                      <span>Mohammad Noor Rabbani (Telegram Watch)</span>
+                      <span class="font-mono text-emerald-700">RM1,700 • ~1 Yr Wait</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-white rounded-full border border-red-900/20 overflow-hidden">
+                      <div class="h-full bg-yellow-400 rounded-full" style="width:17%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-red-50 border-2 border-red-300 p-4 flex flex-col justify-between">
+                <div>
+                  <div class="text-xs font-mono font-extrabold uppercase text-red-800 mb-2">🚨 Why Refunds Are Rare (Selangor RM72M)</div>
+                  <div class="w-full h-7 rounded-xl overflow-hidden border-2 border-red-950 flex text-[11px] font-mono font-extrabold">
+                    <div class="bg-emerald-500 text-white flex items-center justify-center" style="width:10%">&lt;10%</div>
+                    <div class="bg-red-600 text-yellow-200 flex items-center justify-center" style="width:90%">~90%+ UNRECOVERED</div>
+                  </div>
+                </div>
+                <p class="text-xs text-red-950/85 font-medium mt-3 leading-relaxed">
+                  <strong>Bank Fraud Rep:</strong> “Very, very unlikely. If 10, maybe one or two, that’s all.” Immediate cash-outs, shared mule balances, and court SOP delays make prevention far stronger than recovery.
+                </p>
+              </div>
+            </div>
+
+            <!-- Search Bar + Filter Chips -->
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                ${filters.map(f => {
+                  const active = state.datasetFilter === f.id;
+                  return `
+                    <button onclick="setDatasetFilter('${f.id}')"
+                      class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-cute font-bold border-2 transition ${
+                        active
+                          ? 'bg-red-600 text-yellow-200 border-red-950 shadow-[0_3px_0_#7F1D1D]'
+                          : 'bg-white text-red-950 border-red-900/30 hover:bg-yellow-100'
+                      }">
+                      ${f.label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div class="relative w-full sm:w-64">
+                <input type="text" value="${safeSearch}" oninput="setDatasetSearch(this.value)"
+                  placeholder="🔍 Search dataset (e.g. Mule, RM72)..."
+                  class="w-full px-4 py-2 rounded-2xl border-2 border-red-900/40 bg-yellow-50/70 focus:bg-white focus:border-red-600 focus:outline-none text-xs sm:text-sm font-semibold text-red-950 placeholder:text-red-900/50" />
+              </div>
+            </div>
+          </div>
+
+          <div id="dataset-records-list" class="space-y-3">
+            ${renderDatasetRowsHTML()}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <button onclick="navigateTo('research')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">🔎 Full Research Dossier</button>
+            <button onclick="startNewOrContinue()" class="btn-red px-7 py-3.5 rounded-2xl font-cute font-bold text-base">🚀 Test Yourself in the Game!</button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       17. EXTRA PAGE C: 0.01s MILLISECOND TRANSFER & KILL SWITCH LAB
+       ----------------------------------------------------------------------- */
+    let labRafId = null;
+    let labStartTime = 0;
+
+    function startMillisecondLab() {
+      if (labRafId) cancelAnimationFrame(labRafId);
+      SoundFX.click();
+
+      state.labStatus = 'running';
+      state.labMs = 0;
+      state.labHop = 1;
+      state.labSavedRM = 10000;
+      state.labMessage = '';
+      render();
+
+      labStartTime = performance.now();
+      const totalDuration = 680;
+
+      function tick(now) {
+        if (state.labStatus !== 'running') return;
+        const elapsed = Math.min(totalDuration, Math.round(now - labStartTime));
+        state.labMs = elapsed;
+
+        if (elapsed < 180) {
+          state.labHop = 1;
+          state.labSavedRM = 10000;
+        } else if (elapsed < 380) {
+          state.labHop = 2;
+          state.labSavedRM = 4500;
+        } else if (elapsed < 580) {
+          state.labHop = 3;
+          state.labSavedRM = 1200;
+        } else {
+          state.labHop = 4;
+          state.labSavedRM = 0;
+        }
+
+        const msEl = document.getElementById('lab-ms-readout');
+        const barEl = document.getElementById('lab-progress-bar');
+        const hopEl = document.getElementById('lab-hop-status');
+        if (msEl) msEl.textContent = `${elapsed} ms`;
+        if (barEl) barEl.style.width = `${Math.min(100, (elapsed / totalDuration) * 100)}%`;
+        if (hopEl) {
+          const hopTexts = [
+            'Ready...',
+            '⚡ Leaving your account via Instant QR...',
+            '🔀 Bouncing into Mule Account #1...',
+            '🔀 Layering into Mule Account #2...',
+            '💨 Cashed out / Gone!'
+          ];
+          hopEl.textContent = hopTexts[state.labHop];
+        }
+
+        if (elapsed >= totalDuration) {
+          finishMillisecondLab(true);
+          return;
+        }
+        labRafId = requestAnimationFrame(tick);
+      }
+      labRafId = requestAnimationFrame(tick);
+    }
+
+    function freezeMillisecondLab() {
+      if (state.labStatus !== 'running') return;
+      finishMillisecondLab(false);
+    }
+
+    function finishMillisecondLab(timedOut) {
+      if (labRafId) cancelAnimationFrame(labRafId);
+      labRafId = null;
+      state.labStatus = 'result';
+      state.labAttempts += 1;
+
+      if (timedOut) {
+        state.labSavedRM = 0;
+        SoundFX.wrong();
+        triggerDamageFlash();
+        spawnMiniRinggitPop(4, 'loss', '💨 GONE IN 680ms!');
+        state.labMessage = `Gone in ${state.labMs} ms! By the time a human reacts, instant transfers have already hopped across mule accounts. That is why fewer than 10% of stolen funds are recovered.`;
+        showMascotPop('Too fast! Instant transfers vanish in milliseconds! 💸', 'alert');
+      } else {
+        if (state.labBestMs === null || state.labMs < state.labBestMs) {
+          state.labBestMs = state.labMs;
+        }
+        SoundFX.coin();
+        spawnMiniRinggitPop(state.labSavedRM > 0 ? 4 : 1, 'cheer', `🧊 FROZEN AT ${state.labMs}ms!`);
+        state.labMessage = state.labSavedRM >= 4500
+          ? `Lightning reflexes (${state.labMs} ms)! You froze RM${state.labSavedRM.toLocaleString()}—but in real life, most victims only realise 30 minutes later, when the balance is already RM0.`
+          : `Frozen at ${state.labMs} ms—only RM${state.labSavedRM.toLocaleString()} left! Most of the RM10,000 had already exited through mule layers.`;
+        showMascotPop(`Stopped at ${state.labMs} ms! Now imagine realising 30 mins later! ⚡`, 'scan');
+      }
+      render();
+    }
+
+    function renderLabPage() {
+      const running = state.labStatus === 'running';
+      const result = state.labStatus === 'result';
+
+      return `
+        <section class="animate-pop-in space-y-6">
+          <div class="sticker-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-red-600 border-2 border-red-950 text-xs font-mono font-bold text-yellow-200">INTERACTIVE EXPERIMENT • JEJAK WANG LESAP</span>
+                <h2 class="text-3xl sm:text-4xl font-cute font-bold text-red-950 mt-2">⚡ 0.01s Millisecond Freeze Lab</h2>
+                <p class="text-sm text-red-950/80 font-medium mt-1 max-w-2xl">
+                  Our interviewed Bank Fraud Representative warned: <em>“It’s not even by second, I say by millisecond. Fund is just actually out.”</em> Test how fast RM10,000 disappears once you tap Transfer!
+                </p>
+              </div>
+              ${state.labBestMs !== null ? `
+                <div class="px-4 py-2 rounded-2xl bg-yellow-200 border-2 border-red-950 text-center">
+                  <div class="text-[10px] font-mono font-extrabold uppercase text-red-900">Your Fastest Freeze</div>
+                  <div class="font-cute font-bold text-xl text-red-700">${state.labBestMs} ms</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-6 rounded-3xl bg-yellow-50 border-3 border-red-950 p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span id="lab-hop-status" class="text-xs sm:text-sm font-cute font-bold text-red-900">
+                  ${running ? '⚡ Leaving your account via Instant QR...' : result ? (state.labSavedRM > 0 ? '🧊 Partial / Early Freeze Triggered!' : '💨 RM10,000 Layered & Cashed Out!') : '👇 Click Start Transfer, then smash FREEZE as fast as you can!'}
+                </span>
+                <span id="lab-ms-readout" class="font-mono text-2xl sm:text-3xl font-extrabold text-red-600">
+                  ${state.labMs} ms
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                ${[
+                  { step: 1, icon: '📱', label: 'Your Account', sub: 'RM10,000 Sent' },
+                  { step: 2, icon: '🏦', label: 'Mule Account #1', sub: '180 ms' },
+                  { step: 3, icon: '🔀', label: 'Mule Account #2', sub: '380 ms' },
+                  { step: 4, icon: '💨', label: 'Cashed Out', sub: '580+ ms' }
+                ].map(node => {
+                  const hit = state.labHop >= node.step;
+                  return `
+                    <div class="rounded-2xl p-3 border-2 text-center transition ${
+                      hit ? 'bg-red-600 border-red-950 text-yellow-200 shadow-[0_3px_0_#7F1D1D]' : 'bg-white border-amber-300 text-red-950'
+                    }">
+                      <div class="text-2xl">${node.icon}</div>
+                      <div class="font-cute font-bold text-xs sm:text-sm mt-1">${node.label}</div>
+                      <div class="text-[10px] font-mono opacity-85">${node.sub}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="w-full h-4 bg-white rounded-full border-2 border-red-950 overflow-hidden mb-5">
+                <div id="lab-progress-bar" class="h-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-600 transition-none" style="width:${Math.min(100, (state.labMs / 680) * 100)}%"></div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                ${!running ? `
+                  <button onclick="startMillisecondLab()" class="btn-red w-full sm:w-auto px-8 py-4 rounded-2xl font-cute font-bold text-lg">
+                    ${result ? '🔁 Try Again!' : '🚀 Tap "Transfer RM10,000"'}
+                  </button>
+                ` : `
+                  <button onclick="freezeMillisecondLab()" class="btn-yellow w-full sm:w-auto px-10 py-4 rounded-2xl font-cute font-bold text-xl animate-pulse">
+                    🧊 HIT KILL SWITCH / FREEZE NOW!
+                  </button>
+                `}
+              </div>
+
+              ${result ? `
+                <div class="mt-5 p-4 rounded-2xl border-2 ${state.labSavedRM > 0 ? 'bg-emerald-50 border-emerald-500 text-emerald-950' : 'bg-red-100 border-red-500 text-red-950'}">
+                  <div class="font-cute font-bold text-base mb-1">
+                    ${state.labSavedRM > 0 ? `🛡️ Remaining Balance Caught: RM${state.labSavedRM.toLocaleString()} / RM10,000` : '💸 Remaining Balance Caught: RM0 / RM10,000'}
+                  </div>
+                  <p class="text-xs sm:text-sm font-medium leading-relaxed">${state.labMessage}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-yellow-100 border-2 border-amber-400 p-4 text-xs sm:text-sm">
+                <div class="font-cute font-bold text-red-950 mb-1">🛡️ Why Pre-Scam Prevention Wins</div>
+                <p class="text-red-950/85 font-medium">Check accounts on <strong>Semak Mule</strong> before transferring, never open unknown <code>.APK</code> files, and never rush an instant QR payment.</p>
+              </div>
+              <div class="rounded-2xl bg-red-600 border-2 border-red-950 p-4 text-xs sm:text-sm text-white">
+                <div class="font-cute font-bold text-yellow-200 mb-1">📞 If Money Already Left</div>
+                <p class="font-medium">Trigger your banking app’s <strong>Kill Switch</strong>, call <strong>NSRC 997</strong> immediately, and lodge a PDRM report to help freeze any remaining balance.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <button onclick="navigateTo('dataset')" class="btn-yellow px-5 py-3 rounded-2xl text-sm font-cute font-bold">← View Scam Dataset</button>
+            <button onclick="startNewOrContinue()" class="btn-red px-7 py-3.5 rounded-2xl font-cute font-bold text-base">🚀 Play the 10-Case Challenge!</button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       18. MAIN ROUTER & INITIALIZATION
+       ----------------------------------------------------------------------- */
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      try {
+        switch (state.currentPage) {
+          case 'welcome':      root.innerHTML = renderWelcomePage(); break;
+          case 'howto':        root.innerHTML = renderHowToPlayPage(); break;
+          case 'pregame':      root.innerHTML = renderPreGamePage(); break;
+          case 'game':         root.innerHTML = renderGamePage(); break;
+          case 'comic':        root.innerHTML = renderComicPage(); break;
+          case 'dataset':      root.innerHTML = renderDatasetPage(); break;
+          case 'lab':          root.innerHTML = renderLabPage(); break;
+          case 'research':     root.innerHTML = renderResearchRevealPage(); break;
+          case 'perspectives': root.innerHTML = renderPerspectivesPage(); break;
+          case 'report':       root.innerHTML = renderReportPage(); break;
+          case 'takeaways':    root.innerHTML = renderTakeawaysPage(); break;
+          default:             root.innerHTML = renderWelcomePage();
+        }
+      } catch (err) {
+        root.innerHTML = `
+          <div class="sticker-card rounded-3xl p-8 text-center">
+            <h2 class="font-cute font-bold text-2xl text-red-700">Oops! Something hiccuped.</h2>
+            <p class="text-sm text-red-950 mt-2">${err.message}</p>
+            <button onclick="navigateTo('welcome')" class="btn-red mt-4 px-6 py-2.5 rounded-xl font-cute font-bold">Return Home</button>
+          </div>
+        `;
+      }
+      updateHeaderUI();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSession();
+      updateHeaderUI();
+      render();
+      setTimeout(() => {
+        spawnMiniRinggitPop(3, 'cheer');
+        showMascotPop('Hi! Ready to play? Try Start Game, 💬 Comic, 📊 Dataset, or ⚡ 0.01s Lab! 💛❤️');
+      }, 450);
+    });
+  </script>
+</body>
+</html>
